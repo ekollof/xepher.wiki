@@ -15,6 +15,8 @@ a comprehensive set of XEPs targeting CCS2022 compliance.
 | [Installation](Installation) | Build dependencies, compile steps, loading into WeeChat |
 | [Configuration](Configuration) | Account setup, options, status bar items |
 | [Usage](Usage) | Commands, MUC, PM, encryption, message features |
+| [Microblogging](Microblogging) | XEP-0277/0472 — post, reply, retract; Movim/Libervia interop |
+| [Command Reference](Command-Reference) | Complete table of all commands |
 | [Troubleshooting](Troubleshooting) | Common problems, raw XML logging, OMEMO diagnosis |
 | [Contributing](Contributing) | Build system, code style, submitting patches |
 
@@ -38,7 +40,8 @@ a comprehensive set of XEPs targeting CCS2022 compliance.
 - Link metadata / OpenGraph previews (XEP-0511)
 - Message status glyphs: ⌛ pending → ✓ delivered → ✓✓ read
 - Smart presence filter (hides join/leave noise for quiet nicks)
-- PubSub feed reader (XEP-0060)
+- PubSub feed reader with RSM cursor persistence (XEP-0060)
+- Microblogging post/reply/retract — Movim/Libervia interop (XEP-0277 / XEP-0472)
 - vCard retrieval including vCard4 (XEP-0054 / XEP-0292)
 - Consistent Color Generation per nick (XEP-0392)
 - Exponential reconnect backoff; resource regeneration on `<conflict/>`

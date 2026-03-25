@@ -364,6 +364,36 @@ Each node is displayed in its own dedicated WeeChat buffer.
 
 ---
 
+## Microblogging (XEP-0277 / XEP-0472)
+
+Publish posts, threaded replies, and retractions to XMPP PubSub microblog
+nodes (Movim, Libervia, ejabberd with PubSub).
+
+```
+/feed post <service-jid> <node> <text>                      # publish a post
+/feed reply <service-jid> <node> <item-id> <text>           # threaded reply
+/feed retract <service-jid> <node> <item-id>                # delete a post
+```
+
+**Examples:**
+
+```
+# Publish to your own PEP microblog
+/feed post movim.eu urn:xmpp:microblog:0 Hello from WeeChat!
+
+# Reply to a post (get the item-id from /feed movim.eu urn:xmpp:microblog:0)
+/feed reply movim.eu urn:xmpp:microblog:0 abc-1234 That's a great point!
+
+# Retract (delete) a post
+/feed retract movim.eu urn:xmpp:microblog:0 abc-1234
+```
+
+Incoming posts from contacts' microblog PEP nodes are rendered automatically
+when a push event is received. See [Microblogging](Microblogging) for full
+details.
+
+---
+
 ## Presence / status
 
 ```
