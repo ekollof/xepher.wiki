@@ -18,6 +18,9 @@
 /account disconnect <name>            # disconnect
 /account reconnect <name>             # reconnect (e.g. after network change)
 /account delete <name>                # permanently remove
+/account register <name> <jid> <password>  # register a new account on the server (XEP-0077)
+/account unregister <name>            # cancel account registration on the server (XEP-0077)
+/account password <name> <new-password>    # change account password in-band (XEP-0077)
 ```
 
 ---
@@ -92,16 +95,20 @@ Each occupant's nick is prefixed to show their role/affiliation (XEP-0045):
 
 ## Message features
 
-### Message Correction — `/edit` (XEP-0308)
+### Message Correction — `/edit` and `/edit-to` (XEP-0308)
 
-Replaces your last sent message in the current buffer:
+Opens an interactive picker showing your last 20 non-retracted sent messages.
+Select one and press `Enter`; the input bar is pre-filled with the original
+text ready for editing.
 
 ```
-/edit <corrected text>
+/edit                        # open picker — choose message to correct
+/edit-to <id> <new text>     # correct a specific message by ID (used internally by picker)
 ```
 
-The corrected message appears in-place with an `[edit]` prefix.
-Only the most recent sent message can be corrected.
+After selecting a message in the picker, edit the pre-filled text in the input
+bar and press `Enter` to send the correction. The corrected line appears with
+an `[edit]` prefix in the buffer.
 
 ### Message Retraction — `/retract` (XEP-0424)
 
@@ -380,7 +387,7 @@ Several commands open an in-buffer picker when given no arguments:
 | `Enter` | Confirm |
 | `q` / `Esc` | Cancel |
 
-Commands that use the picker: `/retract`, `/moderate`, `/reply`, `/upload`.
+Commands that use the picker: `/edit`, `/retract`, `/moderate`, `/reply`, `/upload`.
 
 ---
 

@@ -23,21 +23,25 @@ a comprehensive set of XEPs targeting CCS2022 compliance.
 ## Feature highlights
 
 - Full XEP-0045 Multi-User Chat (MUC) with role/affiliation prefix display
+- Buffer sidebar prefixes: `#` for MUC rooms, `@` for PM buffers
 - OMEMO:2 and legacy OMEMO (XEP-0384) end-to-end encryption
-- PGP encryption (XEP-0373 / XEP-0374)
-- Message Archive Management with LMDB caching (XEP-0313)
+- PGP encryption (XEP-0027)
+- Message Archive Management with LMDB caching and RSM cursor persistence (XEP-0313)
 - Message Correction, Retraction, Reactions, Replies (XEP-0308/0424/0444/0461)
 - HTTP File Upload (XEP-0363)
 - Message Styling — **bold**, _italic_, `code`, blockquotes (XEP-0393)
 - XHTML-IM rendering (XEP-0071)
 - Stream Management / resumption (XEP-0198)
 - PEP Native Bookmarks with autojoin (XEP-0402)
-- Interactive picker UI for retract, moderate, reply, upload
+- In-Band Registration: register, change password, cancel account (XEP-0077)
+- Interactive picker UI for retract, moderate, reply, edit, upload
 - Link metadata / OpenGraph previews (XEP-0511)
 - Message status glyphs: ⌛ pending → ✓ delivered → ✓✓ read
 - Smart presence filter (hides join/leave noise for quiet nicks)
 - PubSub feed reader (XEP-0060)
+- vCard retrieval including vCard4 (XEP-0054 / XEP-0292)
 - Consistent Color Generation per nick (XEP-0392)
+- Exponential reconnect backoff; resource regeneration on `<conflict/>`
 
 See the full XEP compliance table in the [README](https://github.com/ekollof/weechat-xmpp-improved#xmpp-compliance-xep-0459-ccs2022).
 

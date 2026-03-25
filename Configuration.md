@@ -31,6 +31,24 @@ setups).
 
 ---
 
+## In-Band Registration (XEP-0077)
+
+If your XMPP server supports in-band registration you can create and manage
+accounts directly from WeeChat:
+
+```
+/account register <name> <jid> <password>   # register a new account on the server
+/account unregister <name>                  # cancel account registration
+/account password <name> <new-password>     # change password (requires TLS)
+```
+
+> **Note:** `/account register` connects to the server without authenticating
+> first and registers the account; it then calls `/account add` automatically
+> so the account is available for normal use.  If the server requires CAPTCHA
+> or extra fields, a message is shown and registration is aborted.
+
+---
+
 ## Plugin options
 
 All plugin options live under the `xmpp` namespace. List them with:
