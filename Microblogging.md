@@ -62,19 +62,30 @@ WeeChat.
 **Long form** (explicit service and node):
 
 ```
-/feed post <service-jid> <node> [--open] <text>
+/feed post <service-jid> <node> [--open] [--title <title>] <text>
 ```
 
 **Short form** (from a feed buffer — service/node inferred):
 
 ```
-/feed post <text>
+/feed post [--title <title>] <text>
 /feed post --open <text>
 /feed post -- <text>       # use '--' when body starts with a JID-like word
+/feed post --edit          # open $EDITOR via feed_compose.py
 ```
 
 The `--open` flag sets `pubsub#access_model=open` so the post is publicly
 readable without a subscription.
+
+The `--title` flag sets the Atom `<title>` element (the headline shown by
+clients like Movim above the post body).  If `--title` is omitted the
+`<title>` element is not emitted at all — the entry is body-only.  Use this
+for microblog-style short posts that have no headline.
+
+The `--edit` flag delegates to `feed_compose.py`: it opens your `$EDITOR`
+with a YAML frontmatter template where you can fill in an optional title and
+write a longer body.  `feed_compose.py` must be loaded (see
+[Composing longer posts](#composing-longer-posts-in-editor) below).
 
 Use `--` as an explicit separator when the post body starts with a word
 containing `.` or `@` (e.g. a URL or username) to avoid the parser treating it
@@ -93,11 +104,17 @@ as a service JID:
 # Public post
 /feed post movim.eu urn:xmpp:microblog:0 --open This is a public post
 
+# Post with a headline title
+/feed post --title My Weekend Project -- Spent the weekend hacking on XMPP…
+
 # Short form from a feed buffer
 /feed post Hello everyone!
 
 # Short form with body starting with a URL
 /feed post -- https://example.com check this out
+
+# Compose a longer post in $EDITOR (requires feed_compose.py)
+/feed post --edit
 ```
 
 Failed publishes are reported in the buffer with the server error condition
@@ -117,12 +134,17 @@ Failed publishes are reported in the buffer with the server error condition
 
 ```
 /feed reply #N [--open] <text>
+/feed reply #N --edit     # compose reply in $EDITOR (no title frontmatter)
 ```
 
 The reply is a new Atom entry containing `thr:in-reply-to ref="<atom-id>"`.
 The `ref` attribute uses the Atom `<id>` URI of the original entry (cached from
 the most recent fetch). Clients such as Movim render threaded conversations from
 these references.
+
+> **Note:** Replies (comments) do not have titles — the `--title` flag is not
+> available for `/feed reply`. When `--edit` is used for a reply,
+> `feed_compose.py` opens the editor without a YAML frontmatter block.
 
 **Examples:**
 
@@ -132,6 +154,9 @@ these references.
 
 # Short form using alias
 /feed reply #3 That's a great point!
+
+# Compose reply in $EDITOR (requires feed_compose.py)
+/feed reply #3 --edit
 
 # Reply to a comments node item (XEP-0277)
 /feed reply #3 Nice comment!
@@ -276,8 +301,14 @@ through older items.
 
 ### Deduplication
 
-Items already rendered in a previous `/feed` invocation are not re-displayed.
-The seen-item set is persisted in LMDB so deduplication survives reconnects.
+Items fetched via an explicit `/feed` command (IQ path) are **always**
+rendered, even if they were seen before — so repeated `/feed` invocations
+refresh the display.  The seen-item set is still updated after each fetch.
+
+Items delivered via a real-time PubSub push event are suppressed if the same
+item-id was already rendered (e.g. fetched moments earlier by an explicit
+`/feed` command).  This prevents double-display of the same post when a server
+both returns it in an IQ result and immediately pushes it.
 
 ---
 
@@ -298,7 +329,7 @@ contact. Each item displays:
 - Geolocation
 - XHTML/HTML content rendered with WeeChat colors
 
-Duplicate items (already seen via IQ fetch) are suppressed automatically.
+Duplicate push-delivered items (already seen via an IQ fetch) are suppressed automatically.
 
 ---
 
@@ -315,12 +346,14 @@ support:
 
 ## Composing longer posts in `$EDITOR`
 
-The plugin's `/feed post` command accepts text inline on a single line.  For
-longer drafts — or when you simply prefer your editor — load the
-**`feed_compose.py`** companion script:
+The plugin's `/feed post` and `/feed reply` commands accept text inline on a
+single line.  For longer drafts — or when you simply prefer your editor — use
+the `--edit` flag together with the **`feed_compose.py`** companion script.
+
+### Install `feed_compose.py`
 
 ```sh
-# one-time install
+# one-time install (script ships in scripts/ inside the repo)
 cp /path/to/repo/scripts/feed_compose.py \
    ~/.local/share/weechat/python/autoload/
 ```
@@ -331,19 +364,45 @@ Or load it without autoloading:
 /script load /path/to/scripts/feed_compose.py
 ```
 
-### Usage
+### Usage via `--edit`
+
+```
+/feed post --edit                 # compose a new post in $EDITOR
+/feed post --open --edit          # compose a public post in $EDITOR
+/feed reply #3 --edit             # compose a reply in $EDITOR
+```
+
+When `--edit` is given, `feed_compose.py` is invoked automatically.  A
+temporary Markdown file is opened in your `$EDITOR`.  For **posts** the file
+starts with a YAML frontmatter block:
+
+```yaml
+---
+title:
+---
+
+Write your post body here.
+```
+
+Fill in `title:` to add an Atom `<title>` headline; leave it blank (or delete
+the frontmatter entirely) for a body-only post.
+
+For **replies** the frontmatter is omitted entirely — comments have no titles.
+
+Save and quit the editor — the content is placed in the WeeChat input bar as a
+complete `/feed post …` or `/feed reply …` command ready to send.
+
+### Direct invocation
+
+The script also registers a `/feed-compose` command you can call directly:
 
 ```
 /feed-compose [initial text]
 ```
 
-Run the command from inside a FEED buffer and the service JID and node are
-filled in automatically.  Run it from any other buffer and you can add them
-before pressing Enter.
-
-A temporary Markdown file is opened in your editor (controlled by the
-`$EDITOR` environment variable).  Save and quit — the content is placed in
-the WeeChat input bar as a complete `/feed post …` command.
+Run it from inside a FEED buffer and the service JID and node are filled in
+automatically.  Run it from any other buffer and you can add them before
+pressing Enter.
 
 ### Suggested alias and key binding
 
