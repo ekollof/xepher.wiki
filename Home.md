@@ -1,4 +1,6 @@
-# weechat-xmpp-improved
+# Xepher
+
+![Xepher logo](https://raw.githubusercontent.com/ekollof/xepher/master/assets/xepher.png)
 
 A WeeChat plugin written in C++23 that adds full XMPP/Jabber support, including
 a comprehensive set of XEPs targeting CCS2022 compliance.
@@ -46,7 +48,7 @@ a comprehensive set of XEPs targeting CCS2022 compliance.
 - Consistent Color Generation per nick (XEP-0392)
 - Exponential reconnect backoff; resource regeneration on `<conflict/>`
 
-See the full XEP compliance table in the [README](https://github.com/ekollof/weechat-xmpp-improved#xmpp-compliance-xep-0459-ccs2022).
+See the full XEP compliance table in the [README](https://github.com/ekollof/xepher#xmpp-compliance-xep-0459-ccs2022).
 
 ---
 
