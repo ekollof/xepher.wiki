@@ -138,21 +138,49 @@ Affiliation takes precedence over role when both apply.
 
 | Command | Description |
 |---------|-------------|
-| `/feed <service-jid>` | Fetch all subscribed nodes |
+| `/feed` | Fetch subscriptions from all auto-discovered PubSub services |
+| `/feed discover` | List auto-discovered PubSub services |
+| `/feed discover --all` | Fetch every node from every discovered service |
+| `/feed <service-jid>` | Fetch all subscribed nodes on a specific service |
 | `/feed <service-jid> --all` | Discover and fetch all nodes via disco#items |
 | `/feed <service-jid> <node>` | Fetch a specific node into a dedicated buffer |
 | `/feed ... --limit N` | Override the per-node item limit (default: 20) |
-| `/feed ... --before <id>` | RSM paging: fetch items older than `<id>` |
+| `/feed ... --before <id>` | RSM paging: fetch items older than `<id>` (XEP-0059) |
+| `/feed ... --latest` | Clear saved RSM cursor; return to the newest page |
+| `/feed subscribe <service> <node>` | Subscribe to a PubSub node (XEP-0060) |
+| `/feed unsubscribe <service> <node>` | Unsubscribe from a PubSub node |
+| `/feed subscriptions <service>` | List all subscribed nodes on a service |
+
+Each fetched node opens in its own dedicated WeeChat buffer. The RSM cursor is
+persisted in LMDB so the next `/feed` call continues from where you left off.
+Use `--latest` to reset the cursor and go back to the newest page. Items already
+displayed in a previous fetch are not re-shown (LMDB deduplication).
 
 ---
 
 ## Microblogging (XEP-0277 / XEP-0472)
 
+Each displayed item is assigned a short `#N` alias (shown in green). Use `#N`
+in place of the full item-id in any write subcommand when running from within
+a feed buffer.
+
 | Command | Description |
 |---------|-------------|
-| `/feed post <service> <node> <text>` | Publish a microblog post as an Atom entry |
-| `/feed reply <service> <node> <item-id> <text>` | Threaded reply via `thr:in-reply-to` |
+| `/feed post <service> <node> [--open] <text>` | Publish a post as an Atom entry |
+| `/feed post [--open] <text>` | Publish from a feed buffer (service/node inferred) |
+| `/feed post -- <text>` | Post body starts with JID-like word — use `--` to force short form |
+| `/feed reply <service> <node> <item-id\|#N> <text>` | Threaded reply via `thr:in-reply-to` |
+| `/feed reply #N <text>` | Short form reply from a feed buffer |
+| `/feed repeat <service> <node> <item-id> [comment]` | Boost/repeat a post (XEP-0472 §4.5) |
+| `/feed repeat #N [comment]` | Short form boost from a feed buffer |
 | `/feed retract <service> <node> <item-id>` | Retract (delete) a published post |
+| `/feed retract #N` | Short form retract from a feed buffer |
+| `/feed comments <service> <node> <item-id\|#N>` | Fetch the comments node for a post |
+| `/feed comments #N` | Short form fetch comments from a feed buffer |
+
+`--open` sets `pubsub#access_model=open` (public, no subscription needed).
+Server errors (forbidden, item-not-found, etc.) are reported in the buffer.
+Subscribe/unsubscribe feedback is printed in the originating buffer.
 
 ---
 
