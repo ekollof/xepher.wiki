@@ -353,40 +353,131 @@ Required form fields are marked with `*`. Multi-step sessions are supported.
 ## PubSub feed reader (XEP-0060)
 
 ```
-/feed <service-jid>                  # fetch all subscribed nodes
+/feed                                # fetch subscriptions from all auto-discovered services
+/feed discover                       # list auto-discovered PubSub services
+/feed discover --all                 # fetch every node from every discovered service
+/feed <service-jid>                  # fetch all subscribed nodes on a specific service
 /feed <service-jid> --all            # discover and fetch all nodes via disco#items
-/feed <service-jid> <node>           # fetch a specific node
+/feed <service-jid> <node>           # fetch a specific node into a dedicated buffer
 /feed ... --limit N                  # override item limit (default 20)
 /feed ... --before <id>              # page to items older than <id> (XEP-0059 RSM)
+/feed ... --latest                   # clear saved RSM cursor; go back to newest page
+/feed subscribe <service> <node>     # subscribe to a node (XEP-0060)
+/feed unsubscribe <service> <node>   # unsubscribe from a node
+/feed subscriptions <service>        # list subscribed nodes on a service
 ```
 
-Each node is displayed in its own dedicated WeeChat buffer.
+Each node is displayed in its own dedicated WeeChat buffer. The RSM cursor is
+persisted in LMDB so the next `/feed` invocation continues from where you left
+off. Use `--latest` to reset the cursor and return to the newest page. Items
+already shown in a previous fetch are not re-displayed (LMDB deduplication).
 
 ---
 
 ## Microblogging (XEP-0277 / XEP-0472)
 
-Publish posts, threaded replies, and retractions to XMPP PubSub microblog
-nodes (Movim, Libervia, ejabberd with PubSub).
+Publish posts, threaded replies, boosts, and retractions to XMPP PubSub
+microblog nodes (Movim, Libervia, ejabberd with PubSub).
+
+### Short aliases (#N)
+
+When you fetch a feed, each displayed item gets a green `#N` label. Use `#N`
+in place of the full item-id in any write command while in a feed buffer:
 
 ```
-/feed post <service-jid> <node> <text>                      # publish a post
-/feed reply <service-jid> <node> <item-id> <text>           # threaded reply
-/feed retract <service-jid> <node> <item-id>                # delete a post
+/feed reply #3 That's a great point!
+/feed repeat #3 Great content
+/feed comments #3
+/feed retract #3
 ```
 
-**Examples:**
+### Posting
 
 ```
-# Publish to your own PEP microblog
+# Long form (explicit service and node)
+/feed post <service-jid> <node> [--open] <text>
+
+# Short form from a feed buffer (service/node inferred)
+/feed post <text>
+/feed post --open <text>
+/feed post -- <text>         # use '--' when body starts with a JID-like word or URL
+```
+
+`--open` sets `pubsub#access_model=open` so the post is publicly readable.
+Use `--` when the body starts with a word containing `.` or `@` to prevent the
+parser treating it as a service JID.
+
+```
+# Publish to your PEP microblog
 /feed post movim.eu urn:xmpp:microblog:0 Hello from WeeChat!
 
-# Reply to a post (get the item-id from /feed movim.eu urn:xmpp:microblog:0)
-/feed reply movim.eu urn:xmpp:microblog:0 abc-1234 That's a great point!
+# Public post
+/feed post movim.eu urn:xmpp:microblog:0 --open This is a public post
 
-# Retract (delete) a post
-/feed retract movim.eu urn:xmpp:microblog:0 abc-1234
+# Short form from a feed buffer
+/feed post Hello everyone!
+
+# Short form with body starting with a URL
+/feed post -- https://example.com check this out
 ```
+
+### Replying (threaded)
+
+```
+# Long form
+/feed reply <service-jid> <node> <item-id|#N> <text>
+
+# Short form
+/feed reply #N <text>
+```
+
+```
+/feed reply movim.eu urn:xmpp:microblog:0 abc-1234 That's a great point!
+/feed reply #3 Nice observation!
+```
+
+### Boosting / repeating (XEP-0472 §4.5)
+
+```
+# Long form
+/feed repeat <service-jid> <node> <item-id> [comment]
+
+# Short form
+/feed repeat #N [comment]
+```
+
+```
+/feed repeat movim.eu urn:xmpp:microblog:0 abc-1234
+/feed repeat #3 Great content — everyone should read this
+```
+
+### Retracting (deleting)
+
+```
+/feed retract <service-jid> <node> <item-id>
+/feed retract #N
+```
+
+Server errors (forbidden, item-not-found) are reported in the buffer.
+
+### Fetching comments
+
+```
+/feed comments <service-jid> <node> <item-id|#N>
+/feed comments #N
+```
+
+If the post has a `<link rel='replies'>` element (XEP-0277 §3), this opens a
+dedicated buffer for the comments node. Run `/feed <service> <node>` first to
+populate the cache if the hint is missing.
+
+When comments are available the feed buffer shows:
+
+```
+  Comments: /feed comments #3
+```
+
+---
 
 Incoming posts from contacts' microblog PEP nodes are rendered automatically
 when a push event is received. See [Microblogging](Microblogging) for full
