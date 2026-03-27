@@ -313,6 +313,56 @@ support:
 
 ---
 
+## Composing longer posts in `$EDITOR`
+
+The plugin's `/feed post` command accepts text inline on a single line.  For
+longer drafts — or when you simply prefer your editor — load the
+**`feed_compose.py`** companion script:
+
+```sh
+# one-time install
+cp /path/to/repo/scripts/feed_compose.py \
+   ~/.local/share/weechat/python/autoload/
+```
+
+Or load it without autoloading:
+
+```
+/script load /path/to/scripts/feed_compose.py
+```
+
+### Usage
+
+```
+/feed-compose [initial text]
+```
+
+Run the command from inside a FEED buffer and the service JID and node are
+filled in automatically.  Run it from any other buffer and you can add them
+before pressing Enter.
+
+A temporary Markdown file is opened in your editor (controlled by the
+`$EDITOR` environment variable).  Save and quit — the content is placed in
+the WeeChat input bar as a complete `/feed post …` command.
+
+### Suggested alias and key binding
+
+```
+/alias add fc /feed-compose
+/key bind meta-e /feed-compose
+```
+
+### Configuration
+
+| Option | Default | Description |
+|---|---|---|
+| `editor` | `""` | Editor binary; falls back to `$EDITOR`, then `vi` |
+| `run_externally` | `"false"` | Set to `"true"` for GUI or tmux-based editors (non-blocking) |
+
+Set options with `/set plugins.var.python.feed_compose.<option> <value>`.
+
+---
+
 ## See also
 
 - [PubSub Feed Reader](Usage#pubsub-feed-reader-xep-0060) — general `/feed` read commands
