@@ -153,6 +153,13 @@ targeting the most recent non-own message in the buffer.
 When using the picker, after selecting a message the input bar is pre-filled
 with `/reply-to <id> `; type your reply and press Enter.
 
+Received replies are shown with a `↪` prefix quoting the original message:
+
+- If the original is short (≤ 5 newlines and no line longer than 200
+  characters) the full quoted text is shown: `↪ the original message`
+- Longer originals are truncated to 40 characters: `↪ the first forty chars…`
+- If the original is not in the scroll-back buffer: `↪ [reply]`
+
 ### Spoiler Messages — `/spoiler` (XEP-0382)
 
 ```

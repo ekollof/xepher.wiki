@@ -335,9 +335,6 @@ contact. Each item displays:
 - Title (bold) with `#N` alias in green
 - Body text
 - Thread reference (`In reply to: #N` or the raw item UUID)
-- Reply quote prefix (`↪ <quoted text>`) — the full text of the original
-  message is shown when it is short (≤ 5 newlines and no line longer than 200
-  characters); longer originals are truncated to 40 characters with `…`
 - Boost provenance (`Repeated from: xmpp:…`)
 - Comments hint (`Comments: /feed comments #N`) when a replies link is present
 - Category tags
