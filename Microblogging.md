@@ -146,6 +146,19 @@ these references.
 > available for `/feed reply`. When `--edit` is used for a reply,
 > `feed_compose.py` opens the editor without a YAML frontmatter block.
 
+#### Posting from a comment buffer
+
+When you run `/feed post <text>` from inside a **comments buffer** (a buffer
+whose node starts with `urn:xmpp:microblog:0:comments/`), the post is
+automatically treated as a reply to the parent article:
+
+- `<thr:in-reply-to>` is emitted pointing at the original article on the
+  `urn:xmpp:microblog:0` blog node.
+- The post is published into the same comments node, not a new one.
+
+This means `/feed post` and `/feed reply` are fully equivalent when run from a
+comment buffer — you do not need to look up a `#N` alias.
+
 **Examples:**
 
 ```
@@ -322,6 +335,9 @@ contact. Each item displays:
 - Title (bold) with `#N` alias in green
 - Body text
 - Thread reference (`In reply to: #N` or the raw item UUID)
+- Reply quote prefix (`↪ <quoted text>`) — the full text of the original
+  message is shown when it is short (≤ 5 newlines and no line longer than 200
+  characters); longer originals are truncated to 40 characters with `…`
 - Boost provenance (`Repeated from: xmpp:…`)
 - Comments hint (`Comments: /feed comments #N`) when a replies link is present
 - Category tags
