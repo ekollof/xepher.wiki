@@ -4,26 +4,27 @@
 
 ### Runtime dependencies
 
-| Library | Notes |
-|---------|-------|
-| WeeChat ≥ 3.0 | Tested on 4.x; recommended ≥ 4.3 |
-| libstrophe | XMPP protocol library |
-| libxml2 | XML parsing |
-| lmdb | Persistent MAM / caps cache |
-| libomemo-c (libsignal-protocol-c) | OMEMO encryption |
-| gpgme | PGP encryption |
-| libfmt | String formatting |
-| libcurl + OpenSSL | HTTP file upload |
+| Library | Linux | macOS (Homebrew) | Notes |
+|---------|-------|-----------------|-------|
+| WeeChat ≥ 3.0 | ✅ package | ✅ `brew install weechat` | Tested on 4.x; recommended ≥ 4.3 |
+| libstrophe | ✅ package | ✅ `brew install libstrophe` | XMPP protocol library |
+| libxml2 | ✅ package | ✅ `brew install libxml2` | XML parsing |
+| lmdb | ✅ package | ✅ `brew install lmdb` | Persistent MAM / caps cache |
+| libsignal-protocol-c | ✅ package | ⚠️ build from source | OMEMO signal layer |
+| libomemo-c | ✅ package | ⚠️ build from source | OMEMO encryption |
+| gpgme | ✅ package | ✅ `brew install gpgme` | PGP encryption |
+| libfmt | ✅ package | ✅ `brew install fmt` | String formatting |
+| libcurl + OpenSSL | ✅ package | ✅ `brew install curl openssl` | HTTP file upload |
 
 ### Build dependencies
 
-| Tool | Version |
-|------|---------|
-| g++ | ≥ GCC 12 (C++23 required) |
-| bison | any recent |
-| flex | any recent |
-| git | for submodules |
-| doctest | for `make test` (optional) |
+| Tool | Linux | macOS (Homebrew) | Notes |
+|------|-------|-----------------|-------|
+| g++ / clang++ | ✅ ≥ GCC 12 | ✅ `brew install llvm` or Xcode clang | C++23 required |
+| bison | ✅ package | ✅ `brew install bison` | |
+| flex | ✅ package | ✅ `brew install flex` | |
+| git | ✅ | ✅ | for submodules |
+| doctest | ✅ | ✅ | for `make test` (optional) |
 
 ---
 
@@ -32,18 +33,18 @@
 | Platform | Status |
 |----------|--------|
 | Linux (Arch, Debian/Ubuntu, Fedora, openSUSE, Void, Alpine, Gentoo) | Fully supported |
+| macOS (Apple Silicon + Intel, Homebrew) | Best-effort; see [macOS instructions](#macos-homebrew) below |
 | FreeBSD | Best-effort; use `gmake` |
 | OpenBSD | Best-effort; use `gmake`; some libs may need ports |
 | NetBSD | Best-effort; use `gmake`; some libs may need pkgsrc |
-| macOS | Not tested |
 
 ---
 
 ## Quick install (Linux)
 
 ```sh
-git clone --depth 1 https://github.com/ekollof/weechat-xmpp-improved.git
-cd weechat-xmpp-improved
+git clone --depth 1 https://github.com/ekollof/xepher.git
+cd xepher
 make install-deps        # detects distro and installs packages (needs sudo)
 git submodule update --init --recursive
 make
@@ -55,6 +56,76 @@ make install             # copies xmpp.so to ~/.local/share/weechat/plugins/
 > user WeeChat directory.
 
 On BSD, replace every `make` with `gmake`.
+
+---
+
+## macOS (Homebrew)
+
+> **Note:** `libsignal-protocol-c` and `libomemo-c` are not available in
+> Homebrew core and must be compiled from source before the plugin will build.
+
+The build system auto-detects macOS: it sets `PKG_CONFIG_PATH` to the Homebrew
+prefix, uses `-dynamiclib` instead of `-shared`, and uses plain `-g` instead of
+`-gdwarf-4` for Apple clang compatibility. No extra flags are needed.
+
+### Step 1 — Install Homebrew packages
+
+Run the bundled script (it detects macOS automatically):
+
+```sh
+./install-deps.sh
+```
+
+Or install manually:
+
+```sh
+brew install llvm make bison flex libstrophe libxml2 lmdb gpgme fmt curl openssl weechat
+```
+
+### Step 2 — Build `libsignal-protocol-c` from source
+
+```sh
+git clone https://github.com/signalapp/libsignal-protocol-c
+cd libsignal-protocol-c
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(brew --prefix) .
+make && make install
+cd ..
+```
+
+### Step 3 — Build `libomemo-c` from source
+
+```sh
+git clone https://github.com/gkdr/libomemo-c
+cd libomemo-c
+cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$(brew --prefix) .
+make && make install
+cd ..
+```
+
+### Step 4 — Build Xepher
+
+```sh
+git clone --depth 1 https://github.com/ekollof/xepher.git
+cd xepher
+git submodule update --init --recursive
+make
+make test
+make install
+```
+
+### Compiler note
+
+The system Apple clang (shipped with Xcode Command Line Tools) is supported.
+For faster builds, Homebrew LLVM can be used explicitly:
+
+```sh
+CXX=$(brew --prefix llvm)/bin/clang++ make
+```
+
+### Debugger
+
+The `make debug` target uses `lldb` with `DYLD_INSERT_LIBRARIES` on macOS
+instead of `gdb` / `LD_PRELOAD`.
 
 ---
 
@@ -160,7 +231,7 @@ You should see `xmpp` in the list.
 ## Updating
 
 ```sh
-cd weechat-xmpp-improved
+cd xepher
 git pull
 git submodule update --init --recursive
 make clean && make && make install
