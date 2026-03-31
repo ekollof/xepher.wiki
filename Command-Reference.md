@@ -30,6 +30,8 @@ Complete list of commands provided by weechat-xmpp-improved.
 | `/query <jid> [msg]` | Alias for `/open`; optional opening message |
 | `/msg <text>` | Send a message in the current buffer |
 | `/me <text>` | Send a `/me` action (XEP-0245) |
+| `/ephemeral <seconds> <text>` | Send an ephemeral message that auto-deletes after N seconds (XEP-0466) |
+| `/notify [<jid>] [always\|on-mention\|never]` | Get or set per-chat notification preference (XEP-0492) |
 | `/invite <jid> [reason]` | Invite a user to the current MUC (XEP-0249) |
 | `/selfping` | Verify MUC membership (XEP-0410) |
 | `/edit` | Interactive picker: choose a sent message to correct (XEP-0308) |
@@ -114,6 +116,10 @@ Affiliation takes precedence over role when both apply.
 | Command | Description |
 |---------|-------------|
 | `/mam [days]` | Fetch MAM history (default: 7 days; XEP-0313) |
+| `/mam prefs` | Show current MAM preferences (XEP-0441) |
+| `/mam prefs default <always\|never\|roster>` | Set default archiving policy |
+| `/mam prefs always <jid>` | Add a JID to the always-archive list |
+| `/mam prefs never <jid>` | Add a JID to the never-archive list |
 
 ---
 
@@ -166,8 +172,8 @@ a feed buffer.
 
 | Command | Description |
 |---------|-------------|
-| `/feed post <service> <node> [--open] <text>` | Publish a post as an Atom entry |
-| `/feed post [--open] <text>` | Publish from a feed buffer (service/node inferred) |
+| `/feed post <service> <node> [--open] [--title <t>] <text>` | Publish a post as an Atom entry |
+| `/feed post [--open] [--title <t>] <text>` | Publish from a feed buffer (service/node inferred) |
 | `/feed post -- <text>` | Post body starts with JID-like word — use `--` to force short form |
 | `/feed reply <service> <node> <item-id\|#N> <text>` | Threaded reply via `thr:in-reply-to` |
 | `/feed reply #N <text>` | Short form reply from a feed buffer |

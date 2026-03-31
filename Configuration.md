@@ -63,9 +63,11 @@ Use `/fset xmpp` for a full interactive list with descriptions.
 
 | Option | Default | Description |
 |--------|---------|-------------|
-| `xmpp.look.debug_level` | `0` | Verbosity (0 = quiet, 2 = verbose) |
+| `xmpp.look.debug` | `off` | Route protocol messages to an `xmpp.debug` buffer |
+| `xmpp.look.raw_xml_log` | `off` | Log every XML stanza to `~/.local/share/weechat/xmpp/raw_xml_<account>.log` |
 | `xmpp.look.outgoing_link_preview` | `on` | Auto-fetch OpenGraph metadata for URLs you send (XEP-0511) |
 | `xmpp.look.smart_filter` | `on` | Hide join/leave/nick-change spam for quiet occupants |
+| `xmpp.look.omemo_atm` | `on` | Enable Automatic Trust Management (XEP-0450) — TOFU + cross-device trust propagation |
 
 Save settings with `/save` or they are written automatically when WeeChat exits.
 

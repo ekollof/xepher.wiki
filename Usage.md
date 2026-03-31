@@ -178,6 +178,32 @@ hint text displayed.
 
 Displays as: `* nick action text`
 
+### Ephemeral Messages — `/ephemeral` (XEP-0466)
+
+```
+/ephemeral <seconds> <text>
+```
+
+Sends a message with an expiry timer. The message is shown with a `[⏱ Ns]`
+prefix on receive and automatically tombstoned (replaced with a deletion notice)
+after the given number of seconds on both the sender's and receiver's side
+(when the receiving client supports XEP-0466). A `no-permanent-store` hint is
+included so the message is not archived in MAM.
+
+### Notification Settings — `/notify` (XEP-0492)
+
+```
+/notify                             # show current preference for this buffer
+/notify <jid>                       # show preference for a specific JID
+/notify [<jid>] always              # notify on every message
+/notify [<jid>] on-mention          # notify only when mentioned (default)
+/notify [<jid>] never               # suppress all notifications
+```
+
+Per-chat notification preference stored in the XEP-0402 bookmark for that JID.
+Changes are published immediately; other clients supporting XEP-0492 will pick
+up the new preference.
+
 ---
 
 ## File sharing — `/upload` (XEP-0363)
@@ -203,6 +229,17 @@ Fetch historical messages from the server archive:
 
 MAM history is cached locally in LMDB and loaded instantly on subsequent
 connects. Only messages newer than the last cached timestamp are fetched.
+
+### MAM Preferences (XEP-0441)
+
+```
+/mam prefs                            # show current server archiving preferences
+/mam prefs default always             # archive everything by default
+/mam prefs default never              # archive nothing by default
+/mam prefs default roster             # archive only roster contacts
+/mam prefs always <jid>               # always archive messages with this JID
+/mam prefs never <jid>                # never archive messages with this JID
+```
 
 ---
 
@@ -263,6 +300,25 @@ color/attribute codes:
 | `` `code` `` | Monospace gray |
 | `~strikethrough~` | Darkgray |
 | `> quote` | Green prefix |
+
+---
+
+## Message Markup (XEP-0394)
+
+When an incoming message carries a `<markup xmlns='urn:xmpp:markup:0'>` element
+it takes precedence over XEP-0393 ad-hoc styling. Supported spans:
+
+| Element | Rendered as |
+|---------|-------------|
+| `<span emphasis>` | Italic |
+| `<span strong>` | Bold |
+| `<span code>` | Cyan monospace |
+| `<span deleted>` | Dark grey |
+| `<bcode>` | Grey monospace block |
+| `<bquote>` | Green `>` prefix per line |
+| `<list>/<li>` | Bullet markers |
+
+Receive-only — send side not implemented.
 
 ---
 
@@ -402,11 +458,12 @@ in place of the full item-id in any write command while in a feed buffer:
 
 ```
 # Long form (explicit service and node)
-/feed post <service-jid> <node> [--open] <text>
+/feed post <service-jid> <node> [--open] [--title <title>] <text>
 
 # Short form from a feed buffer (service/node inferred)
 /feed post <text>
 /feed post --open <text>
+/feed post --title "My headline" <text>
 /feed post -- <text>         # use '--' when body starts with a JID-like word or URL
 ```
 

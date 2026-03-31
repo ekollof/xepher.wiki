@@ -219,7 +219,7 @@ tail -f ~/.local/share/weechat/xmpp/raw_xml_myaccount.log
 ## Reporting a bug
 
 Please open an issue at
-[github.com/ekollof/weechat-xmpp-improved/issues](https://github.com/ekollof/weechat-xmpp-improved/issues)
+[github.com/ekollof/xepher/issues](https://github.com/ekollof/xepher/issues)
 and include:
 
 - WeeChat version (`/version`)

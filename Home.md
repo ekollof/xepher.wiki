@@ -29,10 +29,16 @@ a comprehensive set of XEPs targeting CCS2022 compliance.
 - Full XEP-0045 Multi-User Chat (MUC) with role/affiliation prefix display
 - Buffer sidebar prefixes: `#` for MUC rooms, `@` for PM buffers
 - OMEMO:2 and legacy OMEMO (XEP-0384) end-to-end encryption
+- Automatic Trust Management — TOFU + cross-device trust propagation (XEP-0450 / XEP-0434)
 - PGP encryption (XEP-0027)
 - Message Archive Management with LMDB caching and RSM cursor persistence (XEP-0313)
+- MAM Preferences — view and set per-JID archiving policy (XEP-0441)
 - Message Correction, Retraction, Reactions, Replies (XEP-0308/0424/0444/0461)
-- HTTP File Upload (XEP-0363)
+- Ephemeral Messages — auto-tombstone after N seconds (XEP-0466)
+- Chat Notification Settings — per-chat always/on-mention/never preference (XEP-0492)
+- MUC Mention Notifications — surface missed @mentions (XEP-0452)
+- HTTP File Upload (XEP-0363) with Encrypted File Sharing (XEP-0448, AES-256-GCM)
+- Message Markup rendering — emphasis, strong, code, blockquote, lists (XEP-0394)
 - Message Styling — **bold**, _italic_, `code`, blockquotes (XEP-0393)
 - XHTML-IM rendering (XEP-0071)
 - Stream Management / resumption (XEP-0198)
@@ -42,7 +48,7 @@ a comprehensive set of XEPs targeting CCS2022 compliance.
 - Link metadata / OpenGraph previews (XEP-0511)
 - Message status glyphs: ⌛ pending → ✓ delivered → ✓✓ read
 - Smart presence filter (hides join/leave noise for quiet nicks)
-- PubSub feed reader with RSM cursor persistence (XEP-0060)
+- PubSub feed reader with RSM cursor persistence and Pubsub MAM (XEP-0060 / XEP-0442)
 - Microblogging post/reply/retract — Movim/Libervia interop (XEP-0277 / XEP-0472)
 - vCard retrieval including vCard4 (XEP-0054 / XEP-0292)
 - Consistent Color Generation per nick (XEP-0392)
