@@ -9,8 +9,8 @@ working code.
 ## Getting the source
 
 ```sh
-git clone https://github.com/ekollof/weechat-xmpp-improved.git
-cd weechat-xmpp-improved
+git clone https://github.com/ekollof/xepher.git
+cd xepher
 git submodule update --init --recursive
 ```
 
@@ -183,10 +183,17 @@ Before submitting a pull request, verify these basics still work:
 3. Make focused, atomic commits.
 4. Test manually (see above).
 5. Open a pull request against `master` on
-   [github.com/ekollof/weechat-xmpp-improved](https://github.com/ekollof/weechat-xmpp-improved).
+   [github.com/ekollof/xepher](https://github.com/ekollof/xepher).
 
 Please describe *what* the change does and *why* in the PR description.
 Referencing a related issue number is helpful.
+
+---
+
+## Cutting a release
+
+See the [[Releasing]] wiki page for the full release, packaging, and publishing
+workflow.
 
 ---
 
