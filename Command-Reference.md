@@ -97,6 +97,9 @@ Affiliation takes precedence over role when both apply.
 | `/omemo reset-keys` | Reset key database (forces renegotiation) |
 | `/omemo fetch [jid] [device-id]` | Force devicelist/bundle refresh |
 | `/omemo kex [jid] [device-id]` | Force key transport now |
+| `/omemo fingerprint [jid]` | Show colon-hex fingerprint(s) with trust status (`[trusted]`/`[distrusted]`/`[undecided]`) |
+| `/omemo approve <jid> [fp]` | Mark key(s) trusted and broadcast XEP-0450 `<trust>` ATM message |
+| `/omemo distrust <jid> [fp]` | Mark key(s) distrusted and broadcast XEP-0450 `<distrust>` ATM message |
 | `/pgp [keyid\|status\|reset]` | Manage PGP encryption |
 | `/plain` | Disable encryption (use plaintext) |
 
