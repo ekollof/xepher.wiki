@@ -28,7 +28,7 @@ a comprehensive set of XEPs targeting CCS2022 compliance.
 
 - Full XEP-0045 Multi-User Chat (MUC) with role/affiliation prefix display
 - Buffer sidebar prefixes: `#` for MUC rooms, `@` for PM buffers
-- OMEMO:2 and legacy OMEMO (XEP-0384) end-to-end encryption
+- OMEMO:2 and legacy OMEMO (XEP-0384) end-to-end encryption — Signal-spec compliant (random pre-key selection, own-device key inclusion, pre-key ID continuity)
 - Automatic Trust Management — TOFU + cross-device trust propagation (XEP-0450 / XEP-0434)
 - PGP encryption (XEP-0027)
 - Message Archive Management with LMDB caching and RSM cursor persistence (XEP-0313)

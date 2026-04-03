@@ -127,7 +127,45 @@ and restart WeeChat.
 
 ---
 
-### OMEMO: "no key for our device" spam
+### OMEMO: pre-key exhaustion after signed pre-key rotation
+
+**Symptom:** After some time, new sessions fail with "no pre-key" errors or
+the bundle appears to contain the same pre-keys as before.
+
+**Cause (fixed):** A previous bug caused `ensure_prekeys` to regenerate all
+100 pre-keys starting from ID=1 after each signed pre-key rotation, silently
+reusing IDs that remote devices had already consumed. This caused session
+establishment failures and silent decryption errors for devices that tried to
+use a "fresh" pre-key that had already been used to build an earlier session.
+
+**Fix:** Pre-key ID continuity is now enforced — the maximum allocated pre-key
+ID is persisted in LMDB and new batches always start from `max_id + 1`, matching
+Signal protocol requirements. If you experienced this issue, run:
+
+```
+/omemo republish
+/omemo reset-keys     # WARNING: clears all sessions; only if sessions are broken
+```
+
+---
+
+### OMEMO: self-message or carbon-copy not decrypting
+
+**Symptom:** Messages you send do not appear in plaintext on your other devices,
+or a message sent to yourself shows as encrypted.
+
+**Cause (fixed):** A guard condition previously skipped encrypting for your own
+device when the sender and recipient JID were the same (self-message), and also
+skipped including the sender's current device in multi-device sends. This meant
+carbon copies received on other own devices could not be decrypted.
+
+**Fix:** The own-device block is now always included in every encrypted message,
+matching Profanity's reference implementation. No user action required; the fix
+is active after rebuilding.
+
+---
+
+
 
 **Symptom:** The plugin repeatedly prints `no key for our device` for a contact.
 
