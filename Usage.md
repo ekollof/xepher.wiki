@@ -248,7 +248,7 @@ connects. Only messages newer than the last cached timestamp are fetched.
 ### OMEMO (XEP-0384)
 
 ```
-/omemo                         # enable OMEMO for current buffer
+/omemo                         # enable OMEMO for current PM buffer (MUCs not yet supported)
 /plain                         # disable encryption (plaintext)
 /omemo check                   # verify bundle is published on server
 /omemo republish                # republish OMEMO:2 + legacy bundle nodes
@@ -346,7 +346,14 @@ formatting. No configuration needed.
 ## Link previews (XEP-0511)
 
 **Incoming:** OpenGraph metadata arriving in `<rdf:Description>` stanzas is
-rendered as a compact preview below the message.
+rendered as a compact single-line preview in darkgray below the message.
+
+To disable incoming previews:
+
+```
+/set xmpp.look.incoming_link_preview off
+/save
+```
 
 **Outgoing:** URLs you send trigger a background fetch; metadata is sent as a
 follow-up stanza so supporting clients show a preview.

@@ -66,6 +66,7 @@ Use `/fset xmpp` for a full interactive list with descriptions.
 | `xmpp.look.debug` | `off` | Route protocol messages to an `xmpp.debug` buffer |
 | `xmpp.look.raw_xml_log` | `off` | Log every XML stanza to `~/.local/share/weechat/xmpp/raw_xml_<account>.log` |
 | `xmpp.look.outgoing_link_preview` | `on` | Auto-fetch OpenGraph metadata for URLs you send (XEP-0511) |
+| `xmpp.look.incoming_link_preview` | `on` | Display OpenGraph link previews received from other users (XEP-0511) |
 | `xmpp.look.smart_filter` | `on` | Hide join/leave/nick-change spam for quiet occupants |
 | `xmpp.look.omemo_atm` | `on` | Enable Automatic Trust Management (XEP-0450) — TOFU + cross-device trust propagation |
 
@@ -134,6 +135,9 @@ per-buffer:
 ```
 /omemo
 ```
+
+> **Note:** OMEMO is currently supported in PM (direct message) buffers only.
+> MUC (multi-user chat) rooms are not yet supported.
 
 Once you send an OMEMO-encrypted message to a contact, the plugin will
 auto-enable OMEMO for that conversation when the contact replies with

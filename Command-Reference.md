@@ -90,7 +90,7 @@ Affiliation takes precedence over role when both apply.
 
 | Command | Description |
 |---------|-------------|
-| `/omemo` | Enable OMEMO for the current buffer |
+| `/omemo` | Enable OMEMO for the current PM buffer (MUCs not yet supported) |
 | `/omemo check` | Verify OMEMO bundle is published |
 | `/omemo republish` | Republish OMEMO:2 + legacy nodes |
 | `/omemo status` | Show device ID and status |
