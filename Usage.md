@@ -248,7 +248,7 @@ connects. Only messages newer than the last cached timestamp are fetched.
 ### OMEMO (XEP-0384)
 
 ```
-/omemo                         # enable OMEMO for current PM buffer (MUCs not yet supported)
+/omemo                         # enable OMEMO for current buffer (PM or non-anonymous MUC)
 /plain                         # disable encryption (plaintext)
 /omemo check                   # verify bundle is published on server
 /omemo republish                # republish OMEMO:2 + legacy bundle nodes
@@ -258,7 +258,9 @@ connects. Only messages newer than the last cached timestamp are fetched.
 /omemo kex [jid] [device-id]   # force key transport to a specific device
 ```
 
-The encryption status bar item shows `OMEMO` when active (see [Configuration](Configuration)).
+**MUC OMEMO support** (multi-recipient encryption in non-anonymous rooms) is implemented but **experimental and untested**. Use with caution. See the main repo's `docs/planning-muc-omemo.md` for status (marked complete-but-untested).
+
+The encryption status bar item shows `OMEMO` (or `OMEMO (pending)` in MUCs) when active (see [Configuration](Configuration)).
 
 ### PGP
 

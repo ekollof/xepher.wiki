@@ -136,8 +136,7 @@ per-buffer:
 /omemo
 ```
 
-> **Note:** OMEMO is currently supported in PM (direct message) buffers only.
-> MUC (multi-user chat) rooms are not yet supported.
+> **Note:** OMEMO works in both PM and non-anonymous MUC buffers. MUC OMEMO (multi-recipient) is **experimental and untested** — exercise caution. See `docs/planning-muc-omemo.md` in the main repo for current status.
 
 Once you send an OMEMO-encrypted message to a contact, the plugin will
 auto-enable OMEMO for that conversation when the contact replies with
