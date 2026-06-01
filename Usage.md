@@ -251,7 +251,7 @@ connects. Only messages newer than the last cached timestamp are fetched.
 /omemo                         # enable OMEMO for current buffer (PM or non-anonymous MUC)
 /plain                         # disable encryption (plaintext)
 /omemo check                   # verify bundle is published on server
-/omemo republish                # republish OMEMO:2 + legacy bundle nodes
+/omemo republish                # republish legacy OMEMO bundle nodes (axolotl namespace only)
 /omemo status                  # show device ID and status
 /omemo reset-keys              # reset key database (forces full renegotiation)
 /omemo fetch [jid] [device-id] # force devicelist/bundle refresh

@@ -92,7 +92,7 @@ Affiliation takes precedence over role when both apply.
 |---------|-------------|
 | `/omemo` | Enable OMEMO for the current buffer (PM or non-anonymous MUC). **MUC support is experimental and untested.** |
 | `/omemo check` | Verify OMEMO bundle is published |
-| `/omemo republish` | Republish OMEMO:2 + legacy nodes |
+| `/omemo republish` | Republish legacy OMEMO bundle nodes (axolotl namespace only) |
 | `/omemo status` | Show device ID and status |
 | `/omemo reset-keys` | Reset key database (forces renegotiation) |
 | `/omemo fetch [jid] [device-id]` | Force devicelist/bundle refresh |
