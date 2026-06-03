@@ -29,7 +29,8 @@ a comprehensive set of XEPs targeting CCS2022 compliance.
 - Full XEP-0045 Multi-User Chat (MUC) with role/affiliation prefix display
 - Buffer sidebar prefixes: `#` for MUC rooms, `@` for PM buffers
 - OMEMO encryption using the legacy axolotl namespace (`eu.siacs.conversations.axolotl`) only (XEP-0384). OMEMO:2 (`urn:xmpp:omemo:2`) is not supported. Signal-spec compliant (random pre-key selection, own-device key inclusion, pre-key ID continuity)
-- Automatic Trust Management — TOFU + cross-device trust propagation (XEP-0450 / XEP-0434)
+- BTBV Trust Model — Blind Trust Before Verification TOFU with per-device trust levels (BLIND/VERIFIED/UNTRUSTED/UNDECIDED)
+- Room Activity Indicators — subscribe on connect, display MUC activity notifications (XEP-0437)
 - PGP encryption (XEP-0027)
 - Message Archive Management with LMDB caching and RSM cursor persistence (XEP-0313)
 - MAM Preferences — view and set per-JID archiving policy (XEP-0441)
