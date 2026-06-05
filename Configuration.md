@@ -88,6 +88,11 @@ Add it to your status bar (edit to taste):
 /save
 ```
 
+The `(buffer_modes)` slot is automatically populated for MUC rooms with the
+IRC-style mode string (e.g. `+miP` for a moderated, members-only, persistent
+room). See [Command-Reference](Command-Reference) → "Room mode letters" for
+the full legend. Use `/modes` in a MUC buffer to print all room metadata.
+
 ### Typing indicator
 
 1. Enable the WeeChat typing plugin settings:

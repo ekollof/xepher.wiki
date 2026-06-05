@@ -58,6 +58,10 @@ Complete list of commands provided by weechat-xmpp-improved.
 | `/ban <jid> [reason]` | Ban a user by JID (requires admin/owner role) |
 | `/topic [text]` | Set or clear the room topic |
 | `/nick [newnick]` | Change your nickname in the current MUC |
+| `/modes` | Display the MUC room modes and metadata (XEP-0045 §6.4/6.5). The mode flags alone also appear in the buffer's status-bar `modes` slot IRC-style (e.g. `+miP` for a moderated, members-only, persistent room) — automatically updated on join and on status-104 config-change notifications |
+| `/setmodes [+/-][m][i][k][p][P][N][S] [secret] [--confirm]` | Set/clear room mode flags (XEP-0045 §10.2, **owner-only**). Letters: `m`=moderated, `i`=members-only, `k`=password (requires `<secret>` after `+k`), `p`=public, `P`=persistent, `N`=non-anonymous, `S`=semi-anonymous. Without `--confirm` the command prints the planned diff; with `--confirm` it fetches the form, mutates it, and submits. The room config form is auto-fetched on first use; if not yet cached, run the command once to fetch, then again with the same flags to apply. Password is passed as a CLI argument and may be visible in shell history |
+| `/destroy [<reason> [<alt-jid> [<alt-password>]]] [--confirm]` | Destroy the current MUC room (XEP-0045 §10.7, **owner-only**). Optionally specify a reason, an alternate room JID for occupants to migrate to, and a password for that alternate room. Without `--confirm` the command prints the planned action. **This action is irreversible** — all occupants are kicked and the room configuration is lost |
+| `/affiliation set <jid> <owner\|admin\|member\|none\|outcast> [<reason>] [--confirm]` | Change a user's MUC affiliation (XEP-0045 §10.5, **owner-only**). Use `none` or `outcast` to revoke membership or ban a JID. Without `--confirm` the command prints the planned action |
 
 ### Nicklist prefixes (XEP-0045)
 
@@ -73,6 +77,22 @@ Affiliation takes precedence over role when both apply.
 | `?` | role: visitor | Read-only in moderated rooms |
 | `!` | affiliation: outcast | Banned from the room |
 | `.` | *(none)* | No role or affiliation set yet |
+
+### Room mode letters (XEP-0045 §6.4)
+
+Room mode flags are advertised by the MUC via `muc_*` disco#info features and rendered IRC-style in the buffer's status-bar `modes` slot (via `weechat_buffer_set(buf, "modes", ...)`). Use `/modes` in a MUC buffer for the full metadata; use `/setmodes` to change flags.
+
+| Letter | XEP feature var | Meaning |
+|--------|-----------------|---------|
+| `m` | `muc_moderated` | Moderated — only voice/+ can send |
+| `i` | `muc_membersonly` | Members-only (not open) |
+| `k` | `muc_passwordprotected` | Password required to enter |
+| `p` | `muc_hidden` | Not publicly listable |
+| `P` | `muc_persistent` | Room persists after last occupant leaves |
+| `N` | `muc_nonanonymous` | Real JIDs visible to all occupants |
+| `S` | `muc_semianonymous` | Real JIDs visible to moderators only |
+
+Negative variants (`muc_unmoderated`, `muc_open`, `muc_public`, `muc_temporary`, `muc_unsecured`) are defaults and never displayed. Example: a moderated, members-only, persistent room renders as `+miP`.
 
 ---
 
