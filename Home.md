@@ -59,6 +59,26 @@ See the full XEP compliance table in the [README](https://github.com/ekollof/xep
 
 ---
 
+## Community
+
+The official Xepher MUC is the place to ask questions, report usage issues
+that don't belong in the GitHub issue tracker, share tips, and follow
+announcements.
+
+- **JID:** `xepher@conference.hackerheaven.org`
+- **Web link:** [xmpp:xepher@conference.hackerheaven.org?join](xmpp:xepher@conference.hackerheaven.org?join)
+
+Join with the plugin once any account is connected:
+
+```sh
+/xmpp enter xepher@conference.hackerheaven.org
+```
+
+Or from any other XMPP client (Conversations, Gajim, Dino, Monal, etc.) using
+the JID above.
+
+---
+
 ## License
 
 Mozilla Public License 2.0.
