@@ -24,8 +24,9 @@ Complete list of commands provided by weechat-xmpp-improved.
 
 | Command | Description |
 |---------|-------------|
-| `/enter <jid>` | Join a MUC room |
+| `/enter <jid>` | Join a MUC room (creates it if it doesn't exist on the server) |
 | `/join <jid>` | Alias for `/enter` |
+| `/create <room@server> [nick] [--reserved]` | Create a new MUC room (XEP-0045 §10.1). With `--reserved` the room is created locked so the owner can configure it via `/setmodes` / `/affiliation` / `/destroy` before letting anyone in. Without `--reserved` the room is unlocked with server defaults (instant room) as soon as the server signals status 201 |
 | `/open <jid>` | Open a direct chat (PM) |
 | `/query <jid> [msg]` | Alias for `/open`; optional opening message |
 | `/msg <text>` | Send a message in the current buffer |
