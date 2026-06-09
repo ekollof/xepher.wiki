@@ -32,7 +32,7 @@
 
 | Platform | Status |
 |----------|--------|
-| Linux (Arch, Debian/Ubuntu, Fedora, openSUSE, Void, Alpine, Gentoo) | Fully supported |
+| Linux (Arch, Debian/Ubuntu, Fedora, openSUSE, Void, Alpine, Gentoo) | Fully supported; CI packages for Debian, Fedora, Arch, Void, Alpine |
 | macOS (Apple Silicon + Intel, Homebrew) | Best-effort; see [macOS instructions](#macos-homebrew) below |
 | FreeBSD | Best-effort; use `gmake` |
 | OpenBSD | Best-effort; use `gmake`; some libs may need ports |
@@ -40,7 +40,41 @@
 
 ---
 
-## Quick install (Linux)
+## Pre-built packages (recommended)
+
+Binary packages are published on
+[GitHub Releases](https://github.com/ekollof/xepher/releases) for each version
+tag. Supported formats:
+
+| Platform | File |
+|----------|------|
+| Debian / Ubuntu | `xepher_*_amd64.deb` |
+| Fedora / RHEL | `xepher-*-fc*.x86_64.rpm` |
+| Arch Linux | `xepher-*-x86_64.pkg.tar.zst` |
+| Void Linux | `xepher-*_x86_64.xbps` |
+| Alpine Linux | `xepher-*-r0.apk` |
+
+> Avoid v0.8.0 Fedora RPM and Alpine APK — they were oversized due to a packaging
+> bug fixed in v0.8.1.
+
+Examples:
+
+```sh
+# Debian/Ubuntu
+sudo dpkg -i xepher_0.8.1-1_amd64.deb
+
+# Fedora
+sudo dnf install ./xepher-0.8.1-1.fc44.x86_64.rpm
+
+# Arch
+sudo pacman -U xepher-0.8.1-1-x86_64.pkg.tar.zst
+```
+
+Restart WeeChat after installing. See [Loading the plugin](#loading-the-plugin-in-weechat).
+
+---
+
+## Build from source (Linux)
 
 ```sh
 git clone --depth 1 https://github.com/ekollof/xepher.git
@@ -48,7 +82,7 @@ cd xepher
 make install-deps        # detects distro and installs packages (needs sudo)
 git submodule update --init --recursive
 make
-make test                # optional — runs doctest suite
+make test                # 109 doctests (handler slices, StanzaView, …)
 make install             # copies xmpp.so to ~/.local/share/weechat/plugins/
 ```
 

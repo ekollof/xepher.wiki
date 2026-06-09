@@ -20,13 +20,14 @@ a comprehensive set of XEPs targeting CCS2022 compliance.
 | [Microblogging](Microblogging) | XEP-0277/0472 — post, reply, retract; Movim/Libervia interop |
 | [Command Reference](Command-Reference) | Complete table of all commands |
 | [Troubleshooting](Troubleshooting) | Common problems, raw XML logging, OMEMO diagnosis |
-| [Contributing](Contributing) | Build system, code style, submitting patches |
+| [Contributing](Contributing) | Build system, port abstraction, code style, submitting patches |
+| [Releasing](Releasing) | Version bumps, GitHub Actions CI packages, publishing releases |
 
 ---
 
 ## Feature highlights
 
-- Full XEP-0045 Multi-User Chat (MUC) with role/affiliation prefix display
+- Full XEP-0045 Multi-User Chat (MUC) with `/create`, IRC-style mode display, owner actions
 - Buffer sidebar prefixes: `#` for MUC rooms, `@` for PM buffers
 - OMEMO encryption using the legacy axolotl namespace (`eu.siacs.conversations.axolotl`) only (XEP-0384). OMEMO:2 (`urn:xmpp:omemo:2`) is not supported. Signal-spec compliant (random pre-key selection, own-device key inclusion, pre-key ID continuity)
 - BTBV Trust Model — Blind Trust Before Verification TOFU with per-device trust levels (BLIND/VERIFIED/UNTRUSTED/UNDECIDED)
@@ -54,6 +55,8 @@ a comprehensive set of XEPs targeting CCS2022 compliance.
 - vCard retrieval including vCard4 (XEP-0054 / XEP-0292)
 - Consistent Color Generation per nick (XEP-0392)
 - Exponential reconnect backoff; resource regeneration on `<conflict/>`
+- Kitty inline image previews (vendored icat); MAM replay sync for image dimensions
+- Pre-built packages for Debian, Fedora, Arch, Void, and Alpine via [GitHub Releases](https://github.com/ekollof/xepher/releases)
 
 See the full XEP compliance table in the [README](https://github.com/ekollof/xepher#xmpp-compliance-xep-0459-ccs2022).
 

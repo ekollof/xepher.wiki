@@ -4,6 +4,9 @@ Contributions are welcome — bug reports, fixes, and new features alike.
 Please keep changes minimal and targeted; avoid unnecessary refactoring of
 working code.
 
+See also [`AGENTS.md`](https://github.com/ekollof/xepher/blob/master/AGENTS.md)
+in the repository for the full agent/developer reference.
+
 ---
 
 ## Getting the source
@@ -19,16 +22,22 @@ git submodule update --init --recursive
 ## Building
 
 ```sh
-make            # build xmpp.so
-make test       # run doctest suite
+make            # build xmpp.so + run 109 doctests
+make test       # doctests only
 make clean      # remove build artifacts
 make install    # install to ~/.local/share/weechat/plugins/
 ```
 
 On BSD use `gmake` instead of `make`.
 
-The compiler must support **C++23** (`-std=c++23`). GCC 12 or later is
-required. Clang is not tested but may work.
+Distribution-style build (no `.source` embed — matches release packages):
+
+```sh
+make PACKAGE_BUILD=1 weechat-xmpp
+```
+
+The compiler must support **C++23** (`-std=c++23`). GCC 12+ or Clang 15+
+(Linux/macOS); Clang 13+ on BSD.
 
 ---
 
@@ -38,11 +47,27 @@ required. Clang is not tested but may work.
 
 - Follow the existing style in the file you are editing.
 - C++23 throughout — use `std::string_view`, `std::optional`, `std::expected`,
-  structured bindings, ranges, etc.
+  structured bindings, `std::ranges`, etc.
 - Use `nullptr`, not `NULL`.
-- Prefer `std::string` / `std::string_view` over `const char *` for read-only
-  strings.
 - RAII everywhere — `malloc`/`free`/`new`/`delete` are **forbidden**.
+
+### Port abstraction (required for new/touched code)
+
+Isolate libstrophe reads and WeeChat output from domain logic:
+
+| Prefer | Instead of |
+|--------|------------|
+| `xmpp::StanzaView` (`src/xmpp/stanza_view.hh`) | `xmpp_stanza_get_*`, manual child-pointer walks |
+| Fluent `stanza::spec` builders (`src/xmpp/node.hh`, XEP `.inl`) | `xmpp_stanza_new`, `xmpp_stanza_add_child` |
+| `weechat::UiPort` | `weechat_printf` / direct buffer output in handlers |
+| `weechat::BufferPort`, `LineStorePort`, `RenderEvent` | Raw nicklist/line manipulation in domain code |
+
+Handler slices live under `src/xmpp/message_*.cpp` and `src/xmpp/iq_*.cpp`.
+Connection handlers are thin adapters. Extend these slices when adding protocol
+features — do not grow monolithic `.inl` files with raw API calls.
+
+Raw `weechat_*` and `xmpp_stanza_*` calls belong only in hook registration
+glue and port adapter implementations.
 
 ### Memory management
 
@@ -58,18 +83,20 @@ Never let an LMDB transaction go out of scope without committing or aborting it.
 
 ### WeeChat conventions
 
-- All WeeChat API calls start with `weechat_`.
+- Hook/callback **signatures** must match WeeChat exactly.
+- Use `UiPort` for user-visible output in commands and handlers.
 - Handler functions return `int`: `1` = keep handler, `0` = remove.
 - Never use `weechat_buffer_merge()` — it merges display history and causes
   unexpected behaviour.
 - Buffer display: use `"1"` (don't auto-switch), not `"auto"`.
+- Never reload the plugin — restart WeeChat after rebuilding.
 
-### XMPP / Strophe conventions
+### XMPP conventions
 
-- Create stanzas with `xmpp_stanza_new()` / `xmpp_iq_new()` etc.
-- Always set the namespace with `xmpp_stanza_set_ns()`.
+- **Outbound**: fluent `stanza::spec` builders only — `xmpp_stanza_new()` is forbidden in new code.
+- **Inbound**: `xmpp::StanzaView` for reads.
+- Pure IQ replies: `src/xmpp/iq_handlers.hh` (`handle_version_iq`, `handle_time_iq`, …).
 - Use `xmpp_uuid_gen()` for IDs; guard with `xmpp_string_guard`.
-- Release with `xmpp_stanza_release()`, free strophe strings with `xmpp_free()`.
 
 ### Commit message format
 
@@ -81,14 +108,6 @@ Never let an LMDB transaction go out of scope without committing or aborting it.
 
 Types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`.
 
-Examples:
-
-```
-fix: MUC occupant display_name was always set to full JID due to pointer comparison
-feat: add /feed command for on-demand PubSub item fetch (XEP-0060)
-docs: document MUC nicklist role/affiliation prefix symbols
-```
-
 Keep commits atomic — one logical change per commit.
 
 ---
@@ -99,17 +118,21 @@ Keep commits atomic — one logical change per commit.
 
 | File | Responsibility |
 |------|----------------|
-| `src/connection.cpp` | XMPP connection lifecycle; dispatches to `.inl` handlers |
-| `src/connection/message_handler.inl` | Incoming message processing |
-| `src/connection/presence_handler.inl` | Presence and MUC join/leave |
-| `src/connection/iq_handler.inl` | IQ stanza handling (MAM, caps, vCard, …) |
-| `src/account.cpp` | Account management, LMDB cache, caps cache |
+| `src/connection/message_handler.cpp` | Thin adapter → `src/xmpp/message_*.cpp` slices |
+| `src/connection/iq_handler.cpp` | Thin adapter → `src/xmpp/iq_*.cpp` slices |
+| `src/connection/presence_handler.cpp` | Presence and MUC join/leave |
+| `src/connection/session_lifecycle.cpp` | Connect/disconnect, stream management |
+| `src/xmpp/stanza_view.cpp` | Inbound stanza reads |
+| `src/xmpp/iq_handlers.cpp` | Pure IQ reply builders |
+| `src/weechat/ui_port.cpp`, `buffer_port.cpp`, `line_store.cpp` | WeeChat ports |
+| `src/account.cpp` | Account management, LMDB cache |
 | `src/channel.cpp` | Chat buffer management (MUC and PM) |
-| `src/command.cpp` | WeeChat `/xmpp` command implementations |
-| `src/user.cpp` | User objects — display name, color, nicklist |
-| `src/omemo.cpp` | OMEMO encryption/decryption |
+| `src/command/*.cpp` | WeeChat `/xmpp` sub-commands |
+| `src/omemo/api.cpp` | OMEMO encryption/decryption |
 | `src/pgp.cpp` | PGP encryption |
-| `src/config.cpp` | Plugin configuration |
+
+Large `.inl` fragments are compiled via thin `.cpp` wrappers in subdirectories.
+Open the `.cpp` wrapper (not the `.inl`) to read implementation logic.
 
 ### Channel types
 
@@ -119,12 +142,7 @@ channel::chat_type::PM    — private (1-on-1) message
 channel::chat_type::FEED  — PubSub feed buffer
 ```
 
-Check the channel type before any operation that behaves differently in MUC vs
-PM (typing indicators, nick display, encryption, etc.).
-
 ### MAM timestamp sentinels (important!)
-
-The LMDB MAM cache stores a timestamp per channel:
 
 | Value | Meaning |
 |-------|---------|
@@ -132,45 +150,30 @@ The LMDB MAM cache stores a timestamp per channel:
 | `-1` | User deliberately closed — skip MAM; do not auto-recreate |
 | `> 0` | Existing channel — fetch only messages newer than this timestamp |
 
-Every code path that creates or re-opens a channel must respect the `-1`
-sentinel.
-
-### LMDB database
-
-- Location: `~/.local/share/weechat/xmpp/<account>.db`
-- Tables: `messages`, `timestamps`, `capabilities`
-- Load on account connect; flush after updates.
-- Always commit or abort every transaction — never let one go out of scope
-  without doing one of those two.
-
 ---
 
 ## Testing
 
-There is no automated integration test suite (WeeChat plugin APIs are hard to
-mock, and XMPP requires live servers). Testing is manual:
-
-1. Build and install: `make && make install`
-2. Close WeeChat and reopen it.
-3. Connect an account and exercise the changed feature.
-4. Check the account log and raw XML log for unexpected errors.
-
-The doctest suite (`make test`) covers utility functions and data structures
-that do not require WeeChat or XMPP:
+**109 doctests** run automatically at the end of `make`. They cover handler
+slices, `StanzaView`, IQ builders, and port stubs (`tests/weechat_stub.hh`
+provides `CapturingUiPort`, `NullUiPort`, `StubRuntimePort`).
 
 ```sh
 make test
 ```
 
-### Manual regression checklist
+Full WeeChat integration still requires manual testing:
 
-Before submitting a pull request, verify these basics still work:
+1. Build and install: `make && make install`
+2. **Restart** WeeChat (do not `/plugin reload xmpp`).
+3. Connect an account and exercise the changed feature.
+4. Check logs (`xmpp.look.debug`, `xmpp.look.raw_xml_log`) for protocol issues.
+
+### Manual regression checklist
 
 - [ ] PM buffers do not reappear after `/close`
 - [ ] Typing indicators show nick (not full JID) in MUC
-- [ ] MUC nicks show resource only (not full JID) in messages
 - [ ] OMEMO encrypts/decrypts in a PM
-- [ ] `/retract` picker opens and sends retraction
 - [ ] `/bookmark` lists bookmarks; autojoin works on reconnect
 - [ ] Plugin loads without errors (`/plugin list` shows `xmpp`)
 
@@ -181,25 +184,13 @@ Before submitting a pull request, verify these basics still work:
 1. Fork the repository on GitHub.
 2. Create a branch: `git checkout -b fix/my-bug` or `feat/my-feature`.
 3. Make focused, atomic commits.
-4. Test manually (see above).
-5. Open a pull request against `master` on
-   [github.com/ekollof/xepher](https://github.com/ekollof/xepher).
-
-Please describe *what* the change does and *why* in the PR description.
-Referencing a related issue number is helpful.
+4. Run `make` (doctests + build).
+5. Test manually in WeeChat.
+6. Open a pull request against `master`.
 
 ---
 
 ## Cutting a release
 
-See the [[Releasing]] wiki page for the full release, packaging, and publishing
-workflow.
-
----
-
-## Related specifications
-
-- XMPP Extension Protocols (XEPs): https://xmpp.org/extensions/
-- OMEMO specification (XEP-0384): https://xmpp.org/extensions/xep-0384.html
-- WeeChat plugin API: https://weechat.org/doc/api/
-- libstrophe: https://strophe.im/libstrophe/
+See the [[Releasing]] wiki page. Pushing a `v*` tag triggers GitHub Actions to
+build and attach packages automatically.

@@ -1,7 +1,7 @@
 # Releasing
 
-This page documents how to cut a release of Xepher, build distribution
-packages, and publish them to GitHub.
+This page documents how to cut a release of Xepher and publish distribution
+packages.
 
 ---
 
@@ -15,18 +15,21 @@ Xepher uses **semantic versioning** (MAJOR.MINOR.PATCH):
 | `MINOR` | New user-visible features or significant behaviour changes |
 | `MAJOR` | Breaking changes or major architectural rewrites |
 
+Current release: **[v0.8.1](https://github.com/ekollof/xepher/releases/tag/v0.8.1)**
+
 ---
 
 ## Release checklist
 
-1. Ensure all commits are pushed and `make` passes all 15 unit tests.
+1. Ensure all commits are pushed and `make` passes all **109 doctests**.
 2. Bump the version in the three packaging files (all must match):
-   - `packaging/arch/PKGBUILD` → `pkgver=X.Y.Z`
+   - `packaging/arch/PKGBUILD` → `pkgver=X.Y.Z` (and `packaging/arch/stable/PKGBUILD` if present)
    - `packaging/rpm/weechat-xmpp.spec` → `Version: X.Y.Z` + new `%changelog` entry
    - `packaging/debian/changelog` → new stanza at the top
 3. Commit the bump:
    ```sh
-   git add packaging/arch/PKGBUILD packaging/rpm/weechat-xmpp.spec packaging/debian/changelog
+   git add packaging/arch/PKGBUILD packaging/arch/stable/PKGBUILD \
+           packaging/rpm/weechat-xmpp.spec packaging/debian/changelog
    git commit -m "chore: bump packaging to vX.Y.Z"
    ```
 4. Tag the release:
@@ -37,32 +40,51 @@ Xepher uses **semantic versioning** (MAJOR.MINOR.PATCH):
    ```sh
    git push && git push origin vX.Y.Z
    ```
-6. Build packages (see below).
-7. Create the GitHub release and attach binaries (see below).
+6. **GitHub Actions builds packages automatically** (`.github/workflows/packages.yml`).
+   Monitor with:
+   ```sh
+   gh run watch --repo ekollof/xepher
+   ```
+7. Edit the release on GitHub if needed (title, notes):
+   ```sh
+   gh release edit vX.Y.Z --title "vX.Y.Z — <summary>" --notes "..."
+   ```
 
 ---
 
-## Building packages
+## CI package builds (primary)
 
-Use `packaging/distrobox-build.sh`. It spins up isolated distrobox/Docker
-containers for each target distro, builds, then tears them down.
+Pushing a `v*` tag triggers the **Packages** workflow. It runs
+`packaging/github-build.sh <version>` on `ubuntu-latest`, building all five
+distros **sequentially** in fresh Docker containers:
 
-**Prerequisites:** `distrobox` + `docker` or `podman` installed and accessible
-to the current user.
+| Distro | Docker image | Script |
+|--------|--------------|--------|
+| Debian | `debian:stable` | `build-deb-inside.sh` |
+| Fedora | `fedora:latest` | `build-rpm-inside.sh` |
+| Arch | `archlinux:latest` | `docker-arch-wrapper.sh` → `build-arch-inside.sh` |
+| Alpine | `alpine:edge` | `build-alpine-inside.sh` |
+| Void | `ghcr.io/void-linux/void-linux:latest-full-x86_64` | `build-void-inside.sh` |
+
+Artifacts are attached to the GitHub Release automatically via
+`softprops/action-gh-release`.
+
+All packaging paths pass **`PACKAGE_BUILD=1`** to `make`, which skips the
+dev-only `.source` ELF section embed. Without this, tarball builds lacking
+`.git` can produce gigabyte-sized RPM/APK packages.
+
+---
+
+## Local package verification
+
+Before tagging, you can run the same script CI uses (requires Docker):
 
 ```sh
-# Build all five formats
-bash packaging/distrobox-build.sh X.Y.Z
-
-# Build a single format
-bash packaging/distrobox-build.sh X.Y.Z --debian
-bash packaging/distrobox-build.sh X.Y.Z --fedora
-bash packaging/distrobox-build.sh X.Y.Z --arch
-bash packaging/distrobox-build.sh X.Y.Z --alpine
-bash packaging/distrobox-build.sh X.Y.Z --void
+bash packaging/github-build.sh X.Y.Z              # all distros
+bash packaging/github-build.sh X.Y.Z --fedora   # single distro
 ```
 
-Output is written to `packaging/build/`. The five formats produced are:
+Output: `packaging/build/`
 
 | Format | File pattern |
 |--------|-------------|
@@ -72,37 +94,30 @@ Output is written to `packaging/build/`. The five formats produced are:
 | Void Linux | `xepher-X.Y.Z_1.x86_64.xbps` |
 | Alpine | `xepher-X.Y.Z-r0.apk` |
 
-> **Note:** Alpine and Void builds run via `docker run` (not distrobox) and
-> execute as root inside the container — this is handled automatically by the
-> script.
+---
+
+## Optional: persistent distrobox builds
+
+For faster iterative local builds, `packaging/distrobox-build.sh` reuses
+persistent containers and stamps installed deps under `/opt/xepher-build/`:
+
+```sh
+bash packaging/distrobox-build.sh X.Y.Z
+bash packaging/distrobox-build.sh X.Y.Z --debian
+```
+
+Prerequisites: `distrobox` + `docker` or `podman`.
 
 ---
 
-## Creating the GitHub release
+## Manual release fallback
 
-Once packages are built, create the release and upload all binaries in one
-command:
+If CI is unavailable, build locally then create the release manually:
 
 ```sh
 gh release create vX.Y.Z \
   --title "vX.Y.Z — <summary>" \
-  --notes "$(cat <<'EOF'
-## Changes
-
-### Features / fixes
-- ...
-
-## Packages
-
-| Platform | File |
-|----------|------|
-| Debian/Ubuntu | `xepher_X.Y.Z-1_amd64.deb` |
-| Fedora | `xepher-X.Y.Z-1.fcNN.x86_64.rpm` |
-| Arch Linux | `xepher-X.Y.Z-1-x86_64.pkg.tar.zst` |
-| Void Linux | `xepher-X.Y.Z_1.x86_64.xbps` |
-| Alpine | `xepher-X.Y.Z-r0.apk` |
-EOF
-)" \
+  --notes "..." \
   --target master \
   packaging/build/xepher_X.Y.Z-1_amd64.deb \
   packaging/build/xepher-dbgsym_X.Y.Z-1_amd64.deb \
@@ -118,21 +133,4 @@ EOF
 ## Branch protection
 
 `master` is protected on GitHub — force pushes and branch deletion are blocked.
-Direct pushes from the maintainer are still allowed (no required PR reviews).
-
-To inspect or update the protection rules:
-
-```sh
-# View current rules
-gh api repos/ekollof/xepher/branches/master/protection
-
-# Disable force pushes + deletion (current settings)
-gh api repos/ekollof/xepher/branches/master/protection \
-  --method PUT \
-  --field "required_status_checks=null" \
-  --field "enforce_admins=false" \
-  --field "required_pull_request_reviews=null" \
-  --field "restrictions=null" \
-  --field "allow_force_pushes=false" \
-  --field "allow_deletions=false"
-```
+Direct pushes from the maintainer are still allowed.
