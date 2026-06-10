@@ -68,9 +68,31 @@ Use `/fset xmpp` for a full interactive list with descriptions.
 | `xmpp.look.outgoing_link_preview` | `on` | Auto-fetch OpenGraph metadata for URLs you send (XEP-0511) |
 | `xmpp.look.incoming_link_preview` | `on` | Display OpenGraph link previews received from other users (XEP-0511) |
 | `xmpp.look.smart_filter` | `on` | Hide join/leave/nick-change spam for quiet occupants |
-| `xmpp.look.omemo_atm` | `on` | Enable Automatic Trust Management (XEP-0450) — TOFU + cross-device trust propagation |
+| `xmpp.look.emoticons` | `on` | Replace text emoticons (`:)`, `;)` …) with Unicode emoji in incoming and outgoing message bodies |
+| `xmpp.look.icat` | `off` | Display shared images inline via Kitty graphics (`icat.py`); XEP-0447/0448/0449/0514/0231 |
 
 Save settings with `/save` or they are written automatically when WeeChat exits.
+
+### Inline image display (weechat-icat)
+
+Requires a Kitty-compatible terminal and the vendored `icat.py` script:
+
+```sh
+cp scripts/icat.py ~/.local/share/weechat/python/autoload/
+```
+
+Inside WeeChat:
+
+```
+/script load icat.py
+/set xmpp.look.icat on
+```
+
+When enabled, image payloads from file sharing (XEP-0447/0448), XEP-0449
+stickers, XEP-0514 custom emoji markup, and Movim stickers (XEP-0231 BoB
+`cid:…@bob.xmpp.org` in XHTML-IM) are shown inline below the message line.
+During MAM replay, images are resolved to a local cache file first so previews
+stay in order.
 
 ---
 

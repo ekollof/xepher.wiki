@@ -214,7 +214,18 @@ up the new preference.
 ```
 
 The file is uploaded via HTTP File Upload and the download URL is sent to the
-current buffer.
+current buffer. Shared images can be displayed inline when `xmpp.look.icat` is
+enabled (see [Configuration](Configuration) → Inline image display).
+
+Supported inline image sources:
+
+- **XEP-0447 / XEP-0385** — SFS and SIMS file-sharing payloads
+- **XEP-0448** — encrypted file sharing (decrypted local path)
+- **XEP-0449** — sticker element with sibling SFS image
+- **XEP-0514** — custom emoji spans in message markup, resolved via file hashes
+- **XEP-0231** — Movim stickers using XHTML-IM `<img src='cid:…@bob.xmpp.org'/>`
+  (fetched from the sender via IQ-get, cached under
+  `~/.local/share/weechat/xmpp/bob_cache/<account>/`)
 
 ---
 

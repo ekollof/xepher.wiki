@@ -55,7 +55,7 @@ a comprehensive set of XEPs targeting CCS2022 compliance.
 - vCard retrieval including vCard4 (XEP-0054 / XEP-0292)
 - Consistent Color Generation per nick (XEP-0392)
 - Exponential reconnect backoff; resource regeneration on `<conflict/>`
-- Kitty inline image previews (vendored icat); MAM replay sync for image dimensions
+- Kitty inline image previews (vendored icat) — SFS/SIMS/OOB/ESFS, XEP-0449 stickers, XEP-0514 custom emoji, Movim stickers via XEP-0231 BoB; MAM replay sync for image dimensions
 - Pre-built packages for Debian, Fedora, Arch, Void, and Alpine via [GitHub Releases](https://github.com/ekollof/xepher/releases)
 
 See the full XEP compliance table in the [README](https://github.com/ekollof/xepher#xmpp-compliance-xep-0459-ccs2022).
