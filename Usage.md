@@ -79,16 +79,39 @@ Each occupant's nick is prefixed to show their role/affiliation (XEP-0045):
 | `!` | affiliation: outcast | Banned |
 | `.` | *(none)* | No role/affiliation set |
 
+### Creating rooms
+
+```
+/create room@conference.example.org              # instant room (server defaults)
+/create room@conference.example.org --reserved  # locked until owner configures
+/create room@conference.example.org mynick      # join as mynick
+```
+
 ### MUC management commands
 
 ```
-/topic <text>             # set room topic
-/topic                    # clear room topic
-/nick <newnick>           # change your nick in the current room
-/kick <nick> [reason]     # kick an occupant (requires moderator role)
-/ban <jid> [reason]       # ban by JID (requires admin/owner role)
-/invite <jid> [reason]    # invite someone to the current room (XEP-0249)
-/selfping                 # verify you are still in the room (XEP-0410)
+/topic <text>                          # set room topic
+/topic                                 # clear room topic
+/nick <newnick>                        # change your nick in the current room
+/names                                 # list occupants with IRC-style prefixes
+/kick <nick> [reason]                  # kick an occupant (requires moderator role)
+/ban <jid> [reason]                    # ban by JID (requires admin/owner role)
+/voice <nick> [reason]                 # grant voice (moderator)
+/devoice <nick> [reason]               # revoke voice (moderator)
+/op <nick> [reason]                    # grant moderator role (admin/owner)
+/deop <nick> [reason]                  # revoke moderator role (not a kick)
+/modes                                 # show room modes and metadata
+/setmodes +m -i +k secret --confirm    # owner: set moderated, clear members-only, set password
+/destroy "reason" --confirm            # owner: destroy room (irreversible)
+/affiliation list member               # owner: query member list
+/affiliation set jid@host member --nick reserved --confirm
+/mucregister query                     # show registration / reserved nick
+/mucregister mynick                    # register with the room
+/invite <jid> [reason]                 # direct invite (XEP-0249)
+/invite --mediated <jid> [reason]      # room-mediated invite (XEP-0045 §7.8.2)
+/decline [reason]                      # decline latest pending mediated invite
+/decline room@conf inviter@host busy   # decline a specific invite
+/selfping                              # verify you are still in the room (XEP-0410)
 ```
 
 ---

@@ -22,7 +22,7 @@ git submodule update --init --recursive
 ## Building
 
 ```sh
-make            # build xmpp.so + run 109 doctests
+make            # build xmpp.so + run 123 doctests
 make test       # doctests only
 make clean      # remove build artifacts
 make install    # install to ~/.local/share/weechat/plugins/
@@ -154,7 +154,7 @@ channel::chat_type::FEED  — PubSub feed buffer
 
 ## Testing
 
-**109 doctests** run automatically at the end of `make`. They cover handler
+**123 doctests** run automatically at the end of `make DEBUG=1` (or `make test` anytime). They cover handler
 slices, `StanzaView`, IQ builders, and port stubs (`tests/weechat_stub.hh`
 provides `CapturingUiPort`, `NullUiPort`, `StubRuntimePort`).
 

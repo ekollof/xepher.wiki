@@ -21,7 +21,7 @@ Current release: **[v0.8.1](https://github.com/ekollof/xepher/releases/tag/v0.8.
 
 ## Release checklist
 
-1. Ensure all commits are pushed and `make` passes all **109 doctests**.
+1. Ensure all commits are pushed and `make DEBUG=1` passes all **123 doctests**.
 2. Bump the version in the three packaging files (all must match):
    - `packaging/arch/PKGBUILD` → `pkgver=X.Y.Z` (and `packaging/arch/stable/PKGBUILD` if present)
    - `packaging/rpm/weechat-xmpp.spec` → `Version: X.Y.Z` + new `%changelog` entry

@@ -33,7 +33,8 @@ Complete list of commands provided by weechat-xmpp-improved.
 | `/me <text>` | Send a `/me` action (XEP-0245) |
 | `/ephemeral <seconds> <text>` | Send an ephemeral message that auto-deletes after N seconds (XEP-0466) |
 | `/notify [<jid>] [always\|on-mention\|never]` | Get or set per-chat notification preference (XEP-0492) |
-| `/invite <jid> [reason]` | Invite a user to the current MUC (XEP-0249) |
+| `/invite [--mediated] <jid> [reason]` | Invite a user to the current MUC (XEP-0249 direct by default; `--mediated` for XEP-0045 §7.8.2) |
+| `/decline [room inviter [reason]]` | Decline a pending mediated MUC invitation (XEP-0045 §7.8.2; account buffer) |
 | `/selfping` | Verify MUC membership (XEP-0410) |
 | `/edit` | Interactive picker: choose a sent message to correct (XEP-0308) |
 | `/edit-to <id> <text>` | Correct a specific message by ID (used by `/edit` picker) |
@@ -57,12 +58,22 @@ Complete list of commands provided by weechat-xmpp-improved.
 |---------|-------------|
 | `/kick <nick> [reason]` | Kick an occupant (requires moderator role) |
 | `/ban <jid> [reason]` | Ban a user by JID (requires admin/owner role) |
+| `/voice <nick> [reason]` | Grant voice in a moderated room (role=participant; moderator) |
+| `/devoice <nick> [reason]` | Revoke voice (role=visitor; moderator) |
+| `/op <nick> [reason]` | Grant moderator role (admin/owner) |
+| `/deop <nick> [reason]` | Revoke moderator role back to participant (not a kick) |
 | `/topic [text]` | Set or clear the room topic |
 | `/nick [newnick]` | Change your nickname in the current MUC |
+| `/names` | List all known occupants with IRC-style role/affiliation prefixes (sorted by rank then nick) |
 | `/modes` | Display the MUC room modes and metadata (XEP-0045 §6.4/6.5). The mode flags alone also appear in the buffer's status-bar `modes` slot IRC-style (e.g. `+miP` for a moderated, members-only, persistent room) — automatically updated on join and on status-104 config-change notifications |
 | `/setmodes [+/-][m][i][k][p][P][N][S] [secret] [--confirm]` | Set/clear room mode flags (XEP-0045 §10.2, **owner-only**). Letters: `m`=moderated, `i`=members-only, `k`=password (requires `<secret>` after `+k`), `p`=public, `P`=persistent, `N`=non-anonymous, `S`=semi-anonymous. Without `--confirm` the command prints the planned diff; with `--confirm` it fetches the form, mutates it, and submits. The room config form is auto-fetched on first use; if not yet cached, run the command once to fetch, then again with the same flags to apply. Password is passed as a CLI argument and may be visible in shell history |
 | `/destroy [<reason> [<alt-jid> [<alt-password>]]] [--confirm]` | Destroy the current MUC room (XEP-0045 §10.7, **owner-only**). Optionally specify a reason, an alternate room JID for occupants to migrate to, and a password for that alternate room. Without `--confirm` the command prints the planned action. **This action is irreversible** — all occupants are kicked and the room configuration is lost |
-| `/affiliation set <jid> <owner\|admin\|member\|none\|outcast> [<reason>] [--confirm]` | Change a user's MUC affiliation (XEP-0045 §10.5, **owner-only**). Use `none` or `outcast` to revoke membership or ban a JID. Without `--confirm` the command prints the planned action |
+| `/affiliation list [owner\|admin\|member\|outcast]` | Query affiliation list (default: member) |
+| `/affiliation set <jid> <owner\|admin\|member\|none\|outcast> [--nick <nick>] [<reason>] [--confirm]` | Change a user's MUC affiliation (XEP-0045 §10.5, **owner-only**). `--nick` sets or unsets (empty) reserved member nick. Use `none` or `outcast` to revoke membership or ban a JID. Without `--confirm` the command prints the planned action |
+| `/mucregister query` | Show room registration / reserved-nick info (XEP-0045 §15) |
+| `/mucregister [nick]` | Register with the room using the given nick |
+| `/invite [--mediated] <jid> [reason]` | Invite a user (direct XEP-0249 by default; `--mediated` for XEP-0045 §7.8.2) |
+| `/decline [room inviter [reason]]` | Decline a pending mediated MUC invitation (XEP-0045 §7.8.2) |
 
 ### Nicklist prefixes (XEP-0045)
 

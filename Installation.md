@@ -82,7 +82,7 @@ cd xepher
 make install-deps        # detects distro and installs packages (needs sudo)
 git submodule update --init --recursive
 make
-make test                # 109 doctests (handler slices, StanzaView, …)
+make test                # 123 doctests (handler slices, StanzaView, …)
 make install             # copies xmpp.so to ~/.local/share/weechat/plugins/
 ```
 

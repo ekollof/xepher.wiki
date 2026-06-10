@@ -27,7 +27,7 @@ a comprehensive set of XEPs targeting CCS2022 compliance.
 
 ## Feature highlights
 
-- Full XEP-0045 Multi-User Chat (MUC) with `/create`, IRC-style mode display, owner actions
+- Full XEP-0045 Multi-User Chat (MUC) — `/create` (instant + reserved), IRC-style admin (`/kick`, `/ban`, `/voice`, `/devoice`, `/op`, `/deop`), owner config (`/setmodes`, `/affiliation`, `/destroy`), registration (`/mucregister`), direct and mediated invites (`/invite`, `/decline`), mode display in status bar
 - Buffer sidebar prefixes: `#` for MUC rooms, `@` for PM buffers
 - OMEMO encryption using the legacy axolotl namespace (`eu.siacs.conversations.axolotl`) only (XEP-0384). OMEMO:2 (`urn:xmpp:omemo:2`) is not supported. Signal-spec compliant (random pre-key selection, own-device key inclusion, pre-key ID continuity)
 - BTBV Trust Model — Blind Trust Before Verification TOFU with per-device trust levels (BLIND/VERIFIED/UNTRUSTED/UNDECIDED)
