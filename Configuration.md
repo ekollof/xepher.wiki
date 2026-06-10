@@ -88,7 +88,8 @@ Inside WeeChat:
 /set xmpp.look.icat on
 ```
 
-When enabled, image payloads from file sharing (XEP-0447/0448), XEP-0449
+When enabled, image payloads from file sharing (XEP-0447/0448), outgoing
+`/upload` (HTTP or XEP-0231 BoB for plaintext images ≤8 KiB), XEP-0449
 stickers, XEP-0514 custom emoji markup, and Movim stickers (XEP-0231 BoB
 `cid:…@bob.xmpp.org` in XHTML-IM) are shown inline below the message line.
 During MAM replay, images are resolved to a local cache file first so previews

@@ -213,19 +213,27 @@ up the new preference.
 /upload /path/to/file    # upload directly
 ```
 
-The file is uploaded via HTTP File Upload and the download URL is sent to the
-current buffer. Shared images can be displayed inline when `xmpp.look.icat` is
+Files are shared via HTTP File Upload (XEP-0363) with XEP-0447/0385/0066
+announcements, unless the channel is plaintext and the file is a small image (see
+BoB below). Shared images can be displayed inline when `xmpp.look.icat` is
 enabled (see [Configuration](Configuration) → Inline image display).
 
-Supported inline image sources:
+**XEP-0231 BoB send (plaintext, small images):** When OMEMO is off and you
+`/upload` an `image/*` file of **8 KiB or less**, Xepher sends it as Bits of
+Binary instead of HTTP upload — XHTML-IM `<img src='cid:sha1+…@bob.xmpp.org'/>`
+with optional inline `<data xmlns='urn:xmpp:bob'/>` (≤1 KiB) and IQ-get hosting
+for larger payloads. Use `/plain` or disable OMEMO on the channel; encrypted
+channels still use HTTP upload + XEP-0448 ESFS.
+
+Supported inline image sources (receive and, where noted, send):
 
 - **XEP-0447 / XEP-0385** — SFS and SIMS file-sharing payloads
 - **XEP-0448** — encrypted file sharing (decrypted local path)
 - **XEP-0449** — sticker element with sibling SFS image
 - **XEP-0514** — custom emoji spans in message markup, resolved via file hashes
-- **XEP-0231** — Movim stickers using XHTML-IM `<img src='cid:…@bob.xmpp.org'/>`
-  (fetched from the sender via IQ-get, cached under
-  `~/.local/share/weechat/xmpp/bob_cache/<account>/`)
+- **XEP-0231** — Movim stickers and small outbound images: XHTML-IM
+  `<img src='cid:…@bob.xmpp.org'/>`; uncached payloads IQ-fetched from the
+  sender and cached under `~/.local/share/weechat/xmpp/bob_cache/<account>/`
 
 ---
 

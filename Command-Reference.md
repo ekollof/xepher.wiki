@@ -131,7 +131,7 @@ Negative variants (`muc_unmoderated`, `muc_open`, `muc_public`, `muc_temporary`,
 | Command | Description |
 |---------|-------------|
 | `/upload` | Interactive file picker |
-| `/upload <path>` | Upload a file directly (XEP-0363, XEP-0447) |
+| `/upload <path>` | Upload a file directly (XEP-0363, XEP-0447; plaintext images ≤8 KiB use XEP-0231 BoB) |
 
 ---
 

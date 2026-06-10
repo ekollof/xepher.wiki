@@ -39,7 +39,7 @@ a comprehensive set of XEPs targeting CCS2022 compliance.
 - Ephemeral Messages — auto-tombstone after N seconds (XEP-0466)
 - Chat Notification Settings — per-chat always/on-mention/never preference (XEP-0492)
 - MUC Mention Notifications — surface missed @mentions (XEP-0452)
-- HTTP File Upload (XEP-0363) with Encrypted File Sharing (XEP-0448, AES-256-GCM)
+- HTTP File Upload (XEP-0363) with Encrypted File Sharing (XEP-0448, AES-256-GCM); small plaintext images via XEP-0231 BoB (≤8 KiB)
 - Message Markup rendering — emphasis, strong, code, blockquote, lists (XEP-0394)
 - Message Styling — **bold**, _italic_, `code`, blockquotes (XEP-0393)
 - XHTML-IM rendering (XEP-0071)
@@ -55,7 +55,7 @@ a comprehensive set of XEPs targeting CCS2022 compliance.
 - vCard retrieval including vCard4 (XEP-0054 / XEP-0292)
 - Consistent Color Generation per nick (XEP-0392)
 - Exponential reconnect backoff; resource regeneration on `<conflict/>`
-- Kitty inline image previews (vendored icat) — SFS/SIMS/OOB/ESFS, XEP-0449 stickers, XEP-0514 custom emoji, Movim stickers via XEP-0231 BoB; MAM replay sync for image dimensions
+- Kitty inline image previews (vendored icat) — SFS/SIMS/OOB/ESFS, XEP-0449 stickers, XEP-0514 custom emoji, XEP-0231 BoB send/receive (Movim stickers); MAM replay sync for image dimensions
 - Pre-built packages for Debian, Fedora, Arch, Void, and Alpine via [GitHub Releases](https://github.com/ekollof/xepher/releases)
 
 See the full XEP compliance table in the [README](https://github.com/ekollof/xepher#xmpp-compliance-xep-0459-ccs2022).
