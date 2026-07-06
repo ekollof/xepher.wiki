@@ -65,6 +65,7 @@ Use `/fset xmpp` for a full interactive list with descriptions.
 |--------|---------|-------------|
 | `xmpp.look.debug` | `off` | Route protocol messages to an `xmpp.debug` buffer |
 | `xmpp.look.raw_xml_log` | `off` | Log every XML stanza to `~/.local/share/weechat/xmpp/raw_xml_<account>.log` |
+| `xmpp.look.feeds` | `on` | PubSub microblog feed buffers (`/feed`, XEP-0472); set `off` to disable (except `/feed close`) |
 | `xmpp.look.outgoing_link_preview` | `on` | Auto-fetch OpenGraph metadata for URLs you send (XEP-0511) |
 | `xmpp.look.incoming_link_preview` | `on` | Display OpenGraph link previews received from other users (XEP-0511) |
 | `xmpp.look.smart_filter` | `on` | Hide join/leave/nick-change spam for quiet occupants |

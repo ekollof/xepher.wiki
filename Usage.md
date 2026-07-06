@@ -300,7 +300,24 @@ connects. Only messages newer than the last cached timestamp are fetched.
 /omemo kex [jid] [device-id]   # force key transport to a specific device
 ```
 
-**MUC OMEMO support** (multi-recipient encryption in non-anonymous rooms) is implemented but **experimental and untested**. Use with caution. See the main repo's `docs/planning-muc-omemo.md` for status (marked complete-but-untested).
+**MUC OMEMO support** (multi-recipient encryption in non-anonymous rooms) is
+implemented but **experimental and lightly tested**. Requirements:
+
+- Room must be non-anonymous (`N` in `/modes`).
+- All occupants' real bare JIDs must be visible.
+- Wait for `🔒OMEMO (pending)` to clear before sending (background bundle fetch).
+
+Troubleshooting:
+
+| Issue | What to try |
+|-------|-------------|
+| `no key for our device <id>` on receive | Sender omitted your device key — check raw XML; `/omemo republish`; ask sender to refresh devicelist |
+| Pending never clears | `/omemo fetch <occupant-jid>` for stuck occupants |
+| Spurious FEED buffers | `/set xmpp.look.feeds off` |
+| Garbled `No session for:` logs | Upgrade to latest build and restart WeeChat (`6aa24fd` fix) |
+
+See `docs/planning-muc-omemo.md`, [Troubleshooting](Troubleshooting), and
+[GitHub issue #6](https://github.com/ekollof/xepher/issues/6).
 
 The encryption status bar item shows `OMEMO` (or `OMEMO (pending)` in MUCs) when active (see [Configuration](Configuration)).
 
@@ -445,10 +462,16 @@ To disable outgoing previews:
 ## Service discovery
 
 ```
-/disco [jid]     # list services and features (XEP-0030)
-/list [keywords] # search public MUC rooms (XEP-0433)
-/ping [jid]      # send XMPP ping (XEP-0199); defaults to server
+/disco [jid]              # list services and features (XEP-0030)
+/disco summary            # cached server capability matrix (domain + components)
+/disco summary refresh    # re-query disco#info + disco#items, then print summary
+/list [keywords]          # search public MUC rooms (XEP-0433)
+/ping [jid]               # send XMPP ping (XEP-0199); defaults to server
 ```
+
+After each fresh connect, the summary is also printed automatically to the
+account buffer and written to `xmpp.account.<name>.weechatlog` (~6 seconds after
+connect, once component discovery finishes).
 
 ---
 

@@ -34,7 +34,7 @@
 |----------|--------|
 | Linux (Arch, Debian/Ubuntu, Fedora, openSUSE, Void, Alpine, Gentoo) | Fully supported; CI packages for Debian, Fedora, Arch, Void, Alpine |
 | macOS (Apple Silicon + Intel, Homebrew) | Best-effort; see [macOS instructions](#macos-homebrew) below |
-| FreeBSD | Best-effort; use `gmake` |
+| FreeBSD | Best-effort; use `gmake` (vendored libdiff builds with `-j1`; CMake backend) |
 | OpenBSD | Best-effort; use `gmake`; some libs may need ports |
 | NetBSD | Best-effort; use `gmake`; some libs may need pkgsrc |
 
@@ -61,13 +61,13 @@ Examples:
 
 ```sh
 # Debian/Ubuntu
-sudo dpkg -i xepher_0.8.1-1_amd64.deb
+sudo dpkg -i xepher_0.11.0-1_amd64.deb
 
 # Fedora
-sudo dnf install ./xepher-0.8.1-1.fc44.x86_64.rpm
+sudo dnf install ./xepher-0.11.0-1.fc*.x86_64.rpm
 
 # Arch
-sudo pacman -U xepher-0.8.1-1-x86_64.pkg.tar.zst
+sudo pacman -U xepher-0.11.0-1-x86_64.pkg.tar.zst
 ```
 
 Restart WeeChat after installing. See [Loading the plugin](#loading-the-plugin-in-weechat).
@@ -82,7 +82,7 @@ cd xepher
 make install-deps        # detects distro and installs packages (needs sudo)
 git submodule update --init --recursive
 make
-make test                # 123 doctests (handler slices, StanzaView, …)
+make test                # 147 doctests (handler slices, StanzaView, …)
 make install             # copies xmpp.so to ~/.local/share/weechat/plugins/
 ```
 

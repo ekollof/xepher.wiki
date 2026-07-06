@@ -165,25 +165,72 @@ is active after rebuilding.
 
 ---
 
+### OMEMO: `no key for our device <id>`
 
+**Symptom:** Received OMEMO messages fail to decrypt; logs mention
+`no key for our device` with your device ID.
 
-**Symptom:** The plugin repeatedly prints `no key for our device` for a contact.
+**Cause:** The sender's client did not include a `<key rid='…'>` entry for your
+device inside the `<keys jid='your@jid'>` wrapper in their encrypted stanza.
+This is usually on the sender side (stale devicelist, missing your device after
+you joined, or a client bug). It is distinct from session-bootstrap failures on
+your machine.
 
-This is usually a key-transport bootstrap issue — the remote device has not yet
-received your key. The plugin suppresses repeated messages once bootstrap is
-pending. If it persists:
+**Checks:**
+1. Run `/omemo status` and `/omemo check` — confirm your bundle is published.
+2. Enable raw XML logging and inspect the incoming `<encrypted>` stanza for a
+   `<keys jid='your@jid'>` block containing your `rid`.
+3. Ask the sender to refresh their view of your devices (or send from another
+   client). On your side:
 
 ```
 /omemo republish          # republish your bundle nodes
-/omemo kex <jid>          # force key transport to all devices of that JID
+/omemo kex <jid>          # force key transport to a contact (PM) or occupant
 ```
 
-If the problem continues, reset and renegotiate:
+If the problem continues in PM only, reset and renegotiate:
 
 ```
 /omemo reset-keys         # WARNING: clears all sessions
 /omemo                    # re-enable OMEMO
 ```
+
+---
+
+### OMEMO: MUC encryption (experimental)
+
+**Symptom:** OMEMO works in PM but fails in a group room — pending forever,
+garbled session logs, or undecryptable messages.
+
+**Checks:**
+1. Room must be **non-anonymous** — `/modes` should show `N`. OMEMO is refused
+   in semi-anonymous or fully anonymous rooms.
+2. Wait for `🔒OMEMO (pending)` to clear (occupant bundle prefetch) before
+   sending; or run `/omemo fetch <occupant-jid>` for stuck contacts.
+3. Disable unwanted feed buffers: `/set xmpp.look.feeds off` (legacy OMEMO PEP
+   nodes are filtered, but this silences all microblog buffers).
+4. Garbled `No session for:` log lines with nonsense JIDs were a libsignal
+   logging bug during MUC decrypt recovery (fixed in `6aa24fd`) — upgrade and
+   **restart WeeChat** (do not `/plugin reload`).
+
+See [Usage → Encryption](Usage#encryption), `docs/planning-muc-omemo.md`, and
+[GitHub issue #6](https://github.com/ekollof/xepher/issues/6).
+
+---
+
+### Server capability / connect issues
+
+**Symptom:** Missing MAM, bookmarks, or unexpected connect behaviour.
+
+After connect, the plugin auto-prints a `/disco summary` to the account buffer
+and account log (`xmpp.account.<name>.weechatlog`). Re-run manually:
+
+```
+/disco summary
+/disco summary refresh
+```
+
+Include this output when reporting server-specific bugs.
 
 ---
 
@@ -242,9 +289,13 @@ make && make install
 
 ## Enabling raw XML logging
 
-Raw XML is written to `~/.local/share/weechat/xmpp/raw_xml_<account>.log`
-automatically. No extra configuration is required; the file is created when
-the account connects and appended to on each run.
+Raw XML logging is **off by default**. Enable it inside WeeChat:
+
+```
+/set xmpp.look.raw_xml_log on
+```
+
+Log files are written to `~/.local/share/weechat/xmpp/raw_xml_<account>.log`.
 
 To watch it live while WeeChat is running:
 

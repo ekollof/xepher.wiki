@@ -29,7 +29,7 @@ a comprehensive set of XEPs targeting CCS2022 compliance.
 
 - Full XEP-0045 Multi-User Chat (MUC) — `/create` (instant + reserved), IRC-style admin (`/kick`, `/ban`, `/voice`, `/devoice`, `/op`, `/deop`), owner config (`/setmodes`, `/affiliation`, `/destroy`), registration (`/mucregister`), direct and mediated invites (`/invite`, `/decline`), mode display in status bar
 - Buffer sidebar prefixes: `#` for MUC rooms, `@` for PM buffers
-- OMEMO encryption using the legacy axolotl namespace (`eu.siacs.conversations.axolotl`) only (XEP-0384). OMEMO:2 (`urn:xmpp:omemo:2`) is not supported. Signal-spec compliant (random pre-key selection, own-device key inclusion, pre-key ID continuity)
+- OMEMO encryption using the legacy axolotl namespace (`eu.siacs.conversations.axolotl`) only (XEP-0384). OMEMO:2 (`urn:xmpp:omemo:2`) is not supported. PM OMEMO is production-ready; **non-anonymous MUC OMEMO is experimental** (see `docs/planning-muc-omemo.md`). Signal-spec compliant (random pre-key selection, own-device key inclusion, pre-key ID continuity)
 - BTBV Trust Model — Blind Trust Before Verification TOFU with per-device trust levels (BLIND/VERIFIED/UNTRUSTED/UNDECIDED)
 - Room Activity Indicators — subscribe on connect, display MUC activity notifications (XEP-0437)
 - PGP encryption (XEP-0027)
@@ -43,14 +43,15 @@ a comprehensive set of XEPs targeting CCS2022 compliance.
 - Message Markup rendering — emphasis, strong, code, blockquote, lists (XEP-0394)
 - Message Styling — **bold**, _italic_, `code`, blockquotes (XEP-0393)
 - XHTML-IM rendering (XEP-0071)
-- Stream Management / resumption (XEP-0198)
+- Stream Management / resumption (XEP-0198) — connect probes (SM, CSI, MAM, bookmarks) gated on server `disco#info`
+- `/disco summary` — cached server capability matrix; auto-printed to account log after connect
 - PEP Native Bookmarks with autojoin (XEP-0402)
 - In-Band Registration: register, change password, cancel account (XEP-0077)
 - Interactive picker UI for retract, moderate, reply, edit, upload
 - Link metadata / OpenGraph previews (XEP-0511)
 - Message status glyphs: ⌛ pending → ✓ delivered → ✓✓ read
 - Smart presence filter (hides join/leave noise for quiet nicks)
-- PubSub feed reader with RSM cursor persistence and Pubsub MAM (XEP-0060 / XEP-0442)
+- PubSub feed reader with RSM cursor persistence and Pubsub MAM (XEP-0060 / XEP-0442); disable entirely with `xmpp.look.feeds off`
 - Microblogging post/reply/retract — Movim/Libervia interop (XEP-0277 / XEP-0472)
 - vCard retrieval including vCard4 (XEP-0054 / XEP-0292)
 - Consistent Color Generation per nick (XEP-0392)
