@@ -89,7 +89,8 @@ Never let an LMDB transaction go out of scope without committing or aborting it.
 - Never use `weechat_buffer_merge()` — it merges display history and causes
   unexpected behaviour.
 - Buffer display: use `"1"` (don't auto-switch), not `"auto"`.
-- Never reload the plugin — restart WeeChat after rebuilding.
+- After rebuild: `make install` then `/plugin reload xmpp` (or restart WeeChat).
+  Reload disconnects and closes XMPP buffers; reconnect accounts afterward.
 
 ### XMPP conventions
 
@@ -165,8 +166,8 @@ make test
 Full WeeChat integration still requires manual testing:
 
 1. Build and install: `make && make install`
-2. **Restart** WeeChat (do not `/plugin reload xmpp`).
-3. Connect an account and exercise the changed feature.
+2. In WeeChat: `/plugin reload xmpp` (or restart WeeChat).
+3. Reconnect an account and exercise the changed feature.
 4. Check logs (`xmpp.look.debug`, `xmpp.look.raw_xml_log`) for protocol issues.
 
 ### Manual regression checklist

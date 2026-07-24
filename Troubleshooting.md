@@ -93,7 +93,7 @@ running an up-to-date build:
 git pull && make clean && make && make install
 ```
 
-Then restart WeeChat (plugin reload in-place is not supported).
+Then `make install` and `/plugin reload xmpp` (or restart WeeChat).
 
 ---
 
@@ -210,8 +210,8 @@ garbled session logs, or undecryptable messages.
 3. Disable unwanted feed buffers: `/set xmpp.look.feeds off` (legacy OMEMO PEP
    nodes are filtered, but this silences all microblog buffers).
 4. Garbled `No session for:` log lines with nonsense JIDs were a libsignal
-   logging bug during MUC decrypt recovery (fixed in `6aa24fd`) — upgrade and
-   **restart WeeChat** (do not `/plugin reload`).
+   logging bug during MUC decrypt recovery (fixed in `6aa24fd`) — upgrade,
+   `make install`, then `/plugin reload xmpp` (or restart WeeChat).
 
 See [Usage → Encryption](Usage#encryption), `docs/planning-muc-omemo.md`, and
 [GitHub issue #6](https://github.com/ekollof/xepher/issues/6).
@@ -275,15 +275,20 @@ listed in [Installation](Installation) manually.
 
 ---
 
-### Plugin reload causes issues
+### Plugin reload / reinstall
 
-**Do not use** `/plugin reload xmpp` — this triggers race conditions with
-timer hooks. Always close and reopen WeeChat after rebuilding:
+`/plugin reload xmpp` is supported. It disconnects accounts, closes XMPP
+buffers, and re-inits from config — reconnect afterward.
 
 ```sh
-make && make install
-# close WeeChat, then reopen it
+make && make install   # atomic install (temp+rename); safe while WeeChat runs
+# in WeeChat:
+/plugin reload xmpp
 ```
+
+If WeeChat **SIGBUS**es after you replaced `xmpp.so`, you likely overwrote the
+plugin with a plain `cp` while it was still mapped. Use `make install` (or any
+atomic rename install), then reload — do not truncate the live file in place.
 
 ---
 

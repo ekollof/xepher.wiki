@@ -314,7 +314,7 @@ Troubleshooting:
 | `no key for our device <id>` on receive | Sender omitted your device key — check raw XML; `/omemo republish`; ask sender to refresh devicelist |
 | Pending never clears | `/omemo fetch <occupant-jid>` for stuck occupants |
 | Spurious FEED buffers | `/set xmpp.look.feeds off` |
-| Garbled `No session for:` logs | Upgrade to latest build and restart WeeChat (`6aa24fd` fix) |
+| Garbled `No session for:` logs | Upgrade, `make install`, `/plugin reload xmpp` (`6aa24fd` fix) |
 
 See `docs/planning-muc-omemo.md`, [Troubleshooting](Troubleshooting), and
 [GitHub issue #6](https://github.com/ekollof/xepher/issues/6).

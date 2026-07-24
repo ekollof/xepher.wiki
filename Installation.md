@@ -242,15 +242,25 @@ make clean && make
 If WeeChat is not running yet, just start it — the plugin auto-loads from
 `~/.local/share/weechat/plugins/`.
 
-If WeeChat is already running:
+If WeeChat is already running and the plugin is not loaded yet:
 
 ```
 /plugin load xmpp.so
 ```
 
-> **Important:** Plugin reload while WeeChat is running is not supported due to
-> race conditions with timer hooks. If you rebuild the plugin, close and reopen
-> WeeChat rather than using `/plugin reload xmpp`.
+After rebuilding and `make install` while WeeChat is already running:
+
+```
+/plugin reload xmpp
+```
+
+Reload is supported: it disconnects accounts, closes XMPP buffers, and
+re-initialises from config. Reconnect your accounts afterward (or rely on
+autoconnect).
+
+> **Note:** `make install` replaces `xmpp.so` via temp+rename so a running
+> WeeChat keeps the old mapped binary until reload. Do **not** overwrite the
+> installed plugin with a plain `cp` while WeeChat is loaded (that can SIGBUS).
 
 Verify it loaded:
 
@@ -268,7 +278,13 @@ You should see `xmpp` in the list.
 cd xepher
 git pull
 git submodule update --init --recursive
-make clean && make && make install
+make && make install
 ```
 
-Then restart WeeChat.
+Then in WeeChat:
+
+```
+/plugin reload xmpp
+```
+
+(Or restart WeeChat if you prefer.) Reconnect accounts after reload.
