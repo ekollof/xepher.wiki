@@ -167,6 +167,14 @@ Negative variants (`muc_unmoderated`, `muc_open`, `muc_public`, `muc_temporary`,
 | `/disco summary` | Cached server discovery: domain features, components, derived capabilities |
 | `/disco summary refresh` | Re-query domain `disco#info` + `disco#items`, then print summary |
 | `/adhoc <jid> [node] [id] [field=value ...]` | Execute ad-hoc commands (XEP-0050); offered forms open in an interactive editor; manual values remain supported |
+| `/roster` | Display contact list |
+| `/roster add <jid> [name]` | Add a contact |
+| `/roster del <jid>` | Remove a contact |
+| `/list [keywords]` | Search public MUC rooms (XEP-0433) |
+| `/bookmark` | List PEP bookmarks (XEP-0402) |
+| `/bookmark add [jid] [name]` | Add a bookmark |
+| `/bookmark del <jid>` | Remove a bookmark |
+| `/bookmark autojoin <jid> <on\|off>` | Toggle autojoin |
 
 ### Interactive forms
 
@@ -184,14 +192,6 @@ registration. Closing an editor sends no form; `:cancel` follows the workflow's
 cancellation rules. Cancelling configuration of a newly created locked room can
 destroy that room. See the [README form documentation](https://github.com/ekollof/xepher#commands)
 for full command syntax and cancellation details.
-| `/roster` | Display contact list |
-| `/roster add <jid> [name]` | Add a contact |
-| `/roster del <jid>` | Remove a contact |
-| `/list [keywords]` | Search public MUC rooms (XEP-0433) |
-| `/bookmark` | List PEP bookmarks (XEP-0402) |
-| `/bookmark add [jid] [name]` | Add a bookmark |
-| `/bookmark del <jid>` | Remove a bookmark |
-| `/bookmark autojoin <jid> <on\|off>` | Toggle autojoin |
 
 ---
 
