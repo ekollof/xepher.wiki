@@ -250,21 +250,18 @@ Include this output when reporting server-specific bugs.
 
 ---
 
-### `make` fails: `invalid conversion from 'int' to 'const char*'`
+### CMake rejects the WeeChat version
 
-You are building against WeeChat < 4.3.0. Edit `src/omemo.cpp` and change:
+Xepher requires WeeChat **4.3 or newer**, including its development headers.
+Check which development package CMake sees:
 
-```cpp
-#if 1  // Set to 0 for WeeChat < 4.3.0
+```sh
+pkg-config --modversion weechat
 ```
 
-to:
-
-```cpp
-#if 0
-```
-
-Then `make clean && make`.
+Upgrade WeeChat and the matching development package, then run `make` again.
+If multiple installations exist, check `PKG_CONFIG_PATH` for an older
+`weechat.pc`. Support for versions below 4.3 has been dropped.
 
 ---
 

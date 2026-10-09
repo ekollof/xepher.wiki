@@ -70,8 +70,9 @@ Complete list of commands provided by weechat-xmpp-improved.
 | `/destroy [<reason> [<alt-jid> [<alt-password>]]] [--confirm]` | Destroy the current MUC room (XEP-0045 §10.7, **owner-only**). Optionally specify a reason, an alternate room JID for occupants to migrate to, and a password for that alternate room. Without `--confirm` the command prints the planned action. **This action is irreversible** — all occupants are kicked and the room configuration is lost |
 | `/affiliation list [owner\|admin\|member\|outcast]` | Query affiliation list (default: member) |
 | `/affiliation set <jid> <owner\|admin\|member\|none\|outcast> [--nick <nick>] [<reason>] [--confirm]` | Change a user's MUC affiliation (XEP-0045 §10.5, **owner-only**). `--nick` sets or unsets (empty) reserved member nick. Use `none` or `outcast` to revoke membership or ban a JID. Without `--confirm` the command prints the planned action |
-| `/mucregister query` | Show room registration / reserved-nick info (XEP-0045 §15) |
-| `/mucregister [nick]` | Register with the room using the given nick |
+| `/mucregister query` | Show room registration / reserved-nick info (XEP-0045 §7.10) |
+| `/mucregister [nick]` | Open the full room registration form; optional nickname prefills its field, and `:submit` applies |
+| `/roomconfig` | Open the full room configuration form (owner only); `:submit` applies |
 | `/invite [--mediated] <jid> [reason]` | Invite a user (direct XEP-0249 by default; `--mediated` for XEP-0045 §7.8.2) |
 | `/decline [room inviter [reason]]` | Decline a pending mediated MUC invitation (XEP-0045 §7.8.2) |
 
@@ -165,7 +166,24 @@ Negative variants (`muc_unmoderated`, `muc_open`, `muc_public`, `muc_temporary`,
 | `/disco [jid]` | Discover services and features (XEP-0030) |
 | `/disco summary` | Cached server discovery: domain features, components, derived capabilities |
 | `/disco summary refresh` | Re-query domain `disco#info` + `disco#items`, then print summary |
-| `/adhoc <jid> [node] [id] [field=value ...]` | Execute ad-hoc commands (XEP-0050) |
+| `/adhoc <jid> [node] [id] [field=value ...]` | Execute ad-hoc commands (XEP-0050); offered forms open in an interactive editor; manual values remain supported |
+
+### Interactive forms
+
+Ad-hoc commands, `/roomconfig`, `/mucregister [nick]`, and account registration
+use dedicated `xmpp.form.*` buffers when the server supplies a data form.
+Enter keeps a field's default; numbered options select list values. Use
+`:review`, `:edit N`, and `:submit` to review, correct, and send answers.
+Private fields are masked and editor input is excluded from command history.
+Server rejection preserves answers for correction and retry. Hidden fields and
+multiple values are preserved.
+
+Account registration requires verified STARTTLS and adds the account only
+after server acceptance. Unsupported CAPTCHA/media challenges require web
+registration. Closing an editor sends no form; `:cancel` follows the workflow's
+cancellation rules. Cancelling configuration of a newly created locked room can
+destroy that room. See the [README form documentation](https://github.com/ekollof/xepher#commands)
+for full command syntax and cancellation details.
 | `/roster` | Display contact list |
 | `/roster add <jid> [name]` | Add a contact |
 | `/roster del <jid>` | Remove a contact |

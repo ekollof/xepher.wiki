@@ -6,7 +6,7 @@
 
 | Library | Linux | macOS (Homebrew) | Notes |
 |---------|-------|-----------------|-------|
-| WeeChat ≥ 3.0 | ✅ package | ✅ `brew install weechat` | Tested on 4.x; recommended ≥ 4.3 |
+| WeeChat ≥ 4.3 | ✅ package | ✅ `brew install weechat` | Required for headers and runtime |
 | libstrophe | ✅ package | ✅ `brew install libstrophe` | XMPP protocol library |
 | libxml2 | ✅ package | ✅ `brew install libxml2` | XML parsing |
 | lmdb | ✅ package | ✅ `brew install lmdb` | Persistent MAM / caps cache |
@@ -213,27 +213,13 @@ doas pkg_add gcc gmake git bison flex \
 
 ## WeeChat version compatibility
 
-WeeChat 4.3.0 (May 2024) changed the internal base64 API. This fork defaults to
-the new API (`>= 4.3.0`).
+WeeChat **4.3 or newer** is required for building and running Xepher. Support
+for older versions has been dropped. CMake checks the installed development
+package through `pkg-config weechat` and rejects versions below 4.3.
 
-If you get a compilation error like `invalid conversion from 'int' to 'const char*'`
-open `src/omemo.cpp` and change:
-
-```cpp
-#if 1  // Set to 0 for WeeChat < 4.3.0
-```
-
-to:
-
-```cpp
-#if 0  // WeeChat < 4.3.0
-```
-
-Then rebuild:
-
-```sh
-make clean && make
-```
+Install development headers matching your WeeChat runtime. After a WeeChat
+plugin API change, rebuild Xepher; WeeChat checks API compatibility when loading
+the plugin. C++23 remains the minimum language standard.
 
 ---
 

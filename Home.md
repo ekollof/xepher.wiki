@@ -5,6 +5,9 @@
 A WeeChat plugin written in C++23 that adds full XMPP/Jabber support, including
 a comprehensive set of XEPs targeting CCS2022 compliance.
 
+Requires **WeeChat 4.3 or newer**. Source builds require **C++23**, CMake 3.22+,
+and matching WeeChat development headers, checked by CMake through pkg-config.
+
 > **Fork of [bqv/weechat-xmpp](https://github.com/bqv/weechat-xmpp)**
 > carrying critical bug fixes, new XEP implementations, and ongoing refactoring.
 
