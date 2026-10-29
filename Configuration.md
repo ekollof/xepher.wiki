@@ -4,6 +4,7 @@
 
 ```
 /account add <name> <jid> <password>
+/account add --anon [<name>] [<server>]
 ```
 
 - `<name>` — a short local label for this account (e.g. `work`, `personal`)

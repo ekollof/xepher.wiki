@@ -9,6 +9,7 @@ Complete list of commands provided by weechat-xmpp-improved.
 ```
 /account list
 /account add <name> <jid> <password>
+/account add --anon [<name>] [<server>]    # SASL ANONYMOUS (XEP-0175); default server anon.jeproteste.info
 /account connect <name>
 /account disconnect <name>
 /account reconnect <name>

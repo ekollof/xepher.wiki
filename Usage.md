@@ -7,6 +7,16 @@
 /account connect work
 ```
 
+Anonymous login (no account on a server, same idea as Poezio). The server must offer SASL ANONYMOUS and assigns a temporary JID:
+
+```
+/account add --anon
+/account connect anon
+/enter room@conference.example.org
+```
+
+`/account add --anon guest anon.example.org` picks the account name and server. The default server is `anon.jeproteste.info`.
+
 ---
 
 ## Accounts
@@ -14,6 +24,7 @@
 ```
 /account list                         # list configured accounts
 /account add <name> <jid> <password>  # add an account
+/account add --anon [<name>] [<server>]  # SASL ANONYMOUS (XEP-0175), no password
 /account connect <name>               # connect
 /account disconnect <name>            # disconnect
 /account reconnect <name>             # reconnect (e.g. after network change)
