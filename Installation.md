@@ -50,7 +50,7 @@ tag. Supported formats:
 |----------|------|
 | Debian / Ubuntu | `xepher_*_amd64.deb` |
 | Fedora / RHEL | `xepher-*-fc*.x86_64.rpm` |
-| Arch Linux | `xepher-*-x86_64.pkg.tar.zst` |
+| Arch Linux | [AUR `xepher`](https://aur.archlinux.org/packages/xepher), or `xepher-*-x86_64.pkg.tar.zst` from Releases |
 | Void Linux | `xepher-*_x86_64.xbps` |
 | Alpine Linux | `xepher-*-r0.apk` |
 
@@ -61,16 +61,55 @@ Examples:
 
 ```sh
 # Debian/Ubuntu
-sudo dpkg -i xepher_0.11.0-1_amd64.deb
+sudo dpkg -i xepher_*_amd64.deb
 
 # Fedora
-sudo dnf install ./xepher-0.11.0-1.fc*.x86_64.rpm
+sudo dnf install ./xepher-*-*.x86_64.rpm
 
-# Arch
-sudo pacman -U xepher-0.11.0-1-x86_64.pkg.tar.zst
+# Arch (release tarball; the AUR package below is the usual path)
+sudo pacman -U xepher-*-x86_64.pkg.tar.zst
 ```
 
 Restart WeeChat after installing. See [Loading the plugin](#loading-the-plugin-in-weechat).
+
+---
+
+## Arch Linux (AUR)
+
+[`xepher`](https://aur.archlinux.org/packages/xepher) builds the current release
+tag. [`xepher-git`](https://aur.archlinux.org/packages/xepher-git) builds
+`master` and replaces `xepher`.
+
+```sh
+git clone https://aur.archlinux.org/xepher.git
+cd xepher
+makepkg -si
+```
+
+`yay -S xepher` and `paru -S xepher` work the same way. For a rolling build,
+install `xepher-git` instead. The plugin lands in
+`/usr/lib/weechat/plugins/xmpp.so`. Then load it as described in
+[Loading the plugin](#loading-the-plugin-in-weechat).
+
+---
+
+## Nix
+
+`flake.nix` in the repository builds the plugin with dependencies from
+nixpkgs (`x86_64-linux` and `aarch64-linux`). WeeChat stays your normal
+install; link the plugin into its plugin directory:
+
+```sh
+git clone https://github.com/ekollof/xepher.git
+cd xepher
+nix build
+mkdir -p ~/.local/share/weechat/plugins
+ln -sfn "$(nix path-info)"/lib/weechat/plugins/xmpp.so \
+  ~/.local/share/weechat/plugins/xmpp.so
+```
+
+Repeat `nix build` and the `ln` after pulling. `icat.py` and
+`feed_compose.py` are at `$(nix path-info)/share/weechat/python/`.
 
 ---
 
@@ -184,6 +223,9 @@ sudo dnf install gcc-c++ git bison flex \
 ```
 
 ### Arch Linux
+
+The [AUR packages](#arch-linux-aur) above are the install path. To build this
+checkout yourself:
 
 ```sh
 sudo pacman -Sy --needed gcc git bison flex \

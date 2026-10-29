@@ -60,7 +60,7 @@ and matching WeeChat development headers, checked by CMake through pkg-config.
 - Consistent Color Generation per nick (XEP-0392)
 - Exponential reconnect backoff; resource regeneration on `<conflict/>`
 - Kitty inline image previews (vendored icat) — SFS/SIMS/OOB/ESFS, XEP-0449 stickers, XEP-0514 custom emoji, XEP-0231 BoB send/receive (Movim stickers); MAM replay sync for image dimensions
-- Pre-built packages for Debian, Fedora, Arch, Void, and Alpine via [GitHub Releases](https://github.com/ekollof/xepher/releases)
+- Pre-built packages for Debian, Fedora, Arch, Void, and Alpine via [GitHub Releases](https://github.com/ekollof/xepher/releases). Arch also has [AUR `xepher`](https://aur.archlinux.org/packages/xepher) and [`xepher-git`](https://aur.archlinux.org/packages/xepher-git). A Nix flake builds the plugin from a checkout.
 
 See the full XEP compliance table in the [README](https://github.com/ekollof/xepher#xmpp-compliance-xep-0459-ccs2022).
 
