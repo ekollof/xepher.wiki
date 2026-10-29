@@ -15,21 +15,26 @@ Xepher uses **semantic versioning** (MAJOR.MINOR.PATCH):
 | `MINOR` | New user-visible features or significant behaviour changes |
 | `MAJOR` | Breaking changes or major architectural rewrites |
 
-Current release: **[v0.8.1](https://github.com/ekollof/xepher/releases/tag/v0.8.1)**
+Current release: **[v1.1.0](https://github.com/ekollof/xepher/releases/tag/v1.1.0)**
 
 ---
 
 ## Release checklist
 
-1. Ensure all commits are pushed and `make DEBUG=1` passes all **123 doctests**.
-2. Bump the version in the three packaging files (all must match):
+1. Ensure all commits are pushed and `make DEBUG=1` passes all **147 doctests**.
+2. Bump the version in the packaging files `release.sh` checks (all must match):
    - `packaging/arch/PKGBUILD` → `pkgver=X.Y.Z` (and `packaging/arch/stable/PKGBUILD` if present)
    - `packaging/rpm/weechat-xmpp.spec` → `Version: X.Y.Z` + new `%changelog` entry
    - `packaging/debian/changelog` → new stanza at the top
+   - `packaging/freebsd/Makefile` → `PORTVERSION=`
+   - `packaging/openbsd/Makefile` → `V =`
+   - `packaging/nix/package.nix` → `version =`
 3. Commit the bump:
    ```sh
    git add packaging/arch/PKGBUILD packaging/arch/stable/PKGBUILD \
-           packaging/rpm/weechat-xmpp.spec packaging/debian/changelog
+           packaging/rpm/weechat-xmpp.spec packaging/debian/changelog \
+           packaging/freebsd/Makefile packaging/openbsd/Makefile \
+           packaging/nix/package.nix
    git commit -m "chore: bump packaging to vX.Y.Z"
    ```
 4. Tag the release:

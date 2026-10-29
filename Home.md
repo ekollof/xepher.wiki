@@ -13,6 +13,29 @@ and matching WeeChat development headers, checked by CMake through pkg-config.
 
 ---
 
+## Try it without an account
+
+On current master (AUR [`xepher-git`](https://aur.archlinux.org/packages/xepher-git), a Nix checkout, or a source build):
+
+```
+/account add --anon
+/account connect anon
+/enter room@conference.example.org
+```
+
+`--anon` is SASL ANONYMOUS (XEP-0175). The default server is `anon.jeproteste.info`. The server assigns a new temporary JID on every connect. The v1.1.0 release packages do not include this command yet. Details are on [Usage](Usage).
+
+## Current release
+
+**[v1.1.0](https://github.com/ekollof/xepher/releases/tag/v1.1.0)** (2026-10-29):
+
+- Displayed markers wait until the buffer is viewed, with a dwell delay
+- Live PMs and carbons stay ordered after archive catchup
+- Offline PM delivery waits until chat history finishes
+- Nix package (`flake.nix`)
+
+---
+
 ## Wiki pages
 
 | Page | Description |
@@ -60,6 +83,7 @@ and matching WeeChat development headers, checked by CMake through pkg-config.
 - Consistent Color Generation per nick (XEP-0392)
 - Exponential reconnect backoff; resource regeneration on `<conflict/>`
 - Kitty inline image previews (vendored icat) — SFS/SIMS/OOB/ESFS, XEP-0449 stickers, XEP-0514 custom emoji, XEP-0231 BoB send/receive (Movim stickers); MAM replay sync for image dimensions
+- SASL ANONYMOUS login (`/account add --anon`, XEP-0175) on current master — no password; the server assigns a temporary JID
 - Pre-built packages for Debian, Fedora, Arch, Void, and Alpine via [GitHub Releases](https://github.com/ekollof/xepher/releases). Arch also has [AUR `xepher`](https://aur.archlinux.org/packages/xepher) and [`xepher-git`](https://aur.archlinux.org/packages/xepher-git). A Nix flake builds the plugin from a checkout.
 
 See the full XEP compliance table in the [README](https://github.com/ekollof/xepher#xmpp-compliance-xep-0459-ccs2022).
