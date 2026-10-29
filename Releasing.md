@@ -15,7 +15,7 @@ Xepher uses **semantic versioning** (MAJOR.MINOR.PATCH):
 | `MINOR` | New user-visible features or significant behaviour changes |
 | `MAJOR` | Breaking changes or major architectural rewrites |
 
-Current release: **[v1.1.0](https://github.com/ekollof/xepher/releases/tag/v1.1.0)**
+Current release: **[v1.1.1](https://github.com/ekollof/xepher/releases/tag/v1.1.1)**
 
 ---
 

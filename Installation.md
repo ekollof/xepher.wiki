@@ -44,7 +44,7 @@
 
 Binary packages are published on
 [GitHub Releases](https://github.com/ekollof/xepher/releases) for each version
-tag. Current release: **[v1.1.0](https://github.com/ekollof/xepher/releases/tag/v1.1.0)**.
+tag. Current release: **[v1.1.1](https://github.com/ekollof/xepher/releases/tag/v1.1.1)**.
 Supported formats:
 
 | Platform | File |
