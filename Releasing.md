@@ -54,6 +54,43 @@ Current release: **[v1.1.1](https://github.com/ekollof/xepher/releases/tag/v1.1.
    ```sh
    gh release edit vX.Y.Z --title "vX.Y.Z — <summary>" --notes "..."
    ```
+8. Bump the **nixpkgs** package. Do this after the tag is on GitHub.
+   `fetchFromGitHub` uses `tag = "v${version}"`.
+
+   The expression is `pkgs/by-name/xe/xepher/package.nix` in a nixpkgs
+   checkout (fork `ekollof/nixpkgs`). On this machine that tree is
+   `/home/ekollof/src/nixpkgs`.
+
+   - Branch from current `origin/master`.
+   - Set `version`. Replace `hash` with `lib.fakeHash`, build once, and
+     store the SRI hash the build prints (`sha256-…`).
+   - Keep `clangStdenv`, `dontUseCmakeConfigure`, `strictDeps = true`,
+     and `__structuredAttrs = true`. Keep `bison` and `flex` in
+     `nativeBuildInputs`, and `flex` in `buildInputs` so `FlexLexer.h`
+     is visible.
+   - Format with `nixfmt`. This host has no `nix` binary; build in the
+     `nixos/nix` container with `sandbox = true`:
+     ```sh
+     sudo docker exec xepher-nix nix-build --option sandbox true \
+       -o /tmp/xepher /nixpkgs -A xepher -A xepher.tests.load-plugin
+     ```
+     The test must print `Plugin "xmpp" loaded`.
+   - Commit as `Emiel (Andrath) Kollof <324236+ekollof@users.noreply.github.com>`
+     with message `xepher: <old> -> X.Y.Z`. Push the branch to
+     `ekollof/nixpkgs` and open a pull request against `NixOS/nixpkgs`
+     `master`.
+   - The first package pull request is
+     https://github.com/NixOS/nixpkgs/pull/580553. While it is open,
+     push the bump onto that branch.
+
+   WeeChat does not autoload the module. After install:
+
+   ```
+   /plugin load <xepher>/lib/weechat/plugins/xmpp.so
+   ```
+
+   The in-repo flake (`packaging/nix/package.nix`) is the version
+   `release.sh` checks. It is a separate file from the nixpkgs package.
 
 ---
 
