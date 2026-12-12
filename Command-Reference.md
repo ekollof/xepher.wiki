@@ -25,8 +25,8 @@ Complete list of commands provided by weechat-xmpp-improved.
 
 | Command | Description |
 |---------|-------------|
-| `/enter <jid>` | Join a MUC room (creates it if it doesn't exist on the server) |
-| `/join <jid>` | Alias for `/enter` |
+| `/enter <jid>` | Join a MUC room (creates it if it doesn't exist on the server); also accepts XEP-0045 §16.7 `xmpp:` join/invite action URIs (e.g. `xmpp:room@conf?join;password=...`, `?invite;jid=...`) |
+| `/join <jid>` | Alias for `/enter` (same `xmpp:` action URI forms) |
 | `/create <room@server> [nick] [--reserved]` | Create a new MUC room (XEP-0045 §10.1). With `--reserved` the room is created locked so the owner can configure it via `/setmodes` / `/affiliation` / `/destroy` before letting anyone in. Without `--reserved` the room is unlocked with server defaults (instant room) as soon as the server signals status 201 |
 | `/open <jid>` | Open a direct chat (PM) |
 | `/query <jid> [msg]` | Alias for `/open`; optional opening message |
@@ -34,7 +34,7 @@ Complete list of commands provided by weechat-xmpp-improved.
 | `/me <text>` | Send a `/me` action (XEP-0245) |
 | `/ephemeral <seconds> <text>` | Send an ephemeral message that auto-deletes after N seconds (XEP-0466) |
 | `/notify [<jid>] [always\|on-mention\|never]` | Get or set per-chat notification preference (XEP-0492) |
-| `/invite [--mediated] <jid> [reason]` | Invite a user to the current MUC (XEP-0249 direct by default; `--mediated` for XEP-0045 §7.8.2) |
+| `/invite [--mediated] <jid> [reason]` | Invite a user to the current MUC (XEP-0249 direct by default; `--mediated` for XEP-0045 §7.8.2); an `xmpp:` invite URI works from any buffer and joins the room first when needed (§16.7.2) |
 | `/decline [room inviter [reason]]` | Decline a pending mediated MUC invitation (XEP-0045 §7.8.2; account buffer) |
 | `/selfping` | Verify MUC membership (XEP-0410) |
 | `/edit` | Interactive picker: choose a sent message to correct (XEP-0308) |
@@ -49,7 +49,9 @@ Complete list of commands provided by weechat-xmpp-improved.
 | `/buzz` | Send attention request to current PM contact (XEP-0224) |
 | `/whois [jid]` | Retrieve vCard (XEP-0054 / XEP-0292) |
 | `/setvcard <field> <value>` | Publish a vCard field (XEP-0054) |
-| `/setavatar <filepath>` | Publish avatar image (XEP-0084) |
+| `/setavatar <filepath>` | Publish avatar image via PEP (XEP-0084), mirrored into the vCard PHOTO (XEP-0054/0153); on services advertising `urn:xmpp:pep-vcard-conversion:0` (XEP-0398, e.g. Prosody `mod_vcard_legacy`) joined MUC presences are resent with the new hash |
+| `/sticker <filepath> [alt text]` | Send a sticker image (XEP-0449; ESFS-encrypted in OMEMO chats) |
+| `/stickerpack list [jid] \| show <jid> <item-id>\|<xmpp: pack URI> \| import <jid> <item-id>\|<xmpp: pack URI> \| create <dir> <name> [summary] \| send <jid> <item-id> <n> \| delete <item-id>` | Browse/create/import/send sticker packs on PEP node `urn:xmpp:stickers:0` (XEP-0449); `show`/`import` also accept §4.6 `xmpp:` pack URIs |
 
 ---
 
@@ -74,7 +76,7 @@ Complete list of commands provided by weechat-xmpp-improved.
 | `/mucregister query` | Show room registration / reserved-nick info (XEP-0045 §7.10) |
 | `/mucregister [nick]` | Open the full room registration form; optional nickname prefills its field, and `:submit` applies |
 | `/roomconfig` | Open the full room configuration form (owner only); `:submit` applies |
-| `/invite [--mediated] <jid> [reason]` | Invite a user (direct XEP-0249 by default; `--mediated` for XEP-0045 §7.8.2) |
+| `/invite [--mediated] <jid> [reason]` | Invite a user (direct XEP-0249 by default; `--mediated` for XEP-0045 §7.8.2); `xmpp:` invite URIs (§16.7.2) work from any buffer |
 | `/decline [room inviter [reason]]` | Decline a pending mediated MUC invitation (XEP-0045 §7.8.2) |
 
 ### Nicklist prefixes (XEP-0045)
@@ -165,7 +167,7 @@ Negative variants (`muc_unmoderated`, `muc_open`, `muc_public`, `muc_temporary`,
 | Command | Description |
 |---------|-------------|
 | `/disco [jid]` | Discover services and features (XEP-0030) |
-| `/disco summary` | Cached server discovery: domain features, components, derived capabilities |
+| `/disco summary` | Cached server discovery: domain features, components, derived capabilities (incl. XEP-0398 PEP/vCard avatar conversion advertised on the account) |
 | `/disco summary refresh` | Re-query domain `disco#info` + `disco#items`, then print summary |
 | `/adhoc <jid> [node] [id] [field=value ...]` | Execute ad-hoc commands (XEP-0050); offered forms open in an interactive editor; manual values remain supported |
 | `/roster` | Display contact list |

@@ -97,6 +97,30 @@ Then `make install` and `/plugin reload xmpp` (or restart WeeChat).
 
 ---
 
+### Join fails with "Nickname Conflict"
+
+**Symptom:** `/join` is refused with `Nickname Conflict` (XEP-0045 §7.2.8)
+because an occupant with your nick is already in the room — usually your
+own previous session lingering after a dropped connection or plugin
+reload, occasionally a weeks-old "ghost" occupant the server never timed
+out, or another of your clients still joined under that nick.
+
+- Xepher automatically retries once as `<nick>_` (reusing any join
+  password) and switches back to your original nick once it is free. A
+  refused `/nick` is never rewritten.
+- Immediate workaround: join under a different nick:
+  `/join room@conference.example.org/yournick_`
+- If the ghost persists for days it is stuck server-side: a room
+  moderator/owner can kick the ghost occupant to free the nick (check
+  the occupant list after joining under the suffixed nick to confirm).
+- Also check that no other device (phone, second machine, bouncer) is
+  joined under that nick.
+
+If it still fails, capture the raw XML (`/set xmpp.look.raw_xml_log on`)
+around the join and include it in a bug report.
+
+---
+
 ### PM buffer reappears after `/close`
 
 **Symptom:** A direct-message buffer you closed with `/close` comes back
@@ -231,6 +255,13 @@ and account log (`xmpp.account.<name>.weechatlog`). Re-run manually:
 ```
 
 Include this output when reporting server-specific bugs.
+
+The summary also reports XEP-0398 PEP↔vCard avatar conversion
+(`urn:xmpp:pep-vcard-conversion:0`, advertised on the account). On
+Prosody this needs Prosody ≥ 0.11 with `mod_vcard_legacy` enabled
+(`"vcard_legacy"` in `modules_enabled`, replacing `mod_vcard`); with
+it, avatars published by any client stay in sync across PEP, vCard
+and MUC occupant presences.
 
 ---
 
